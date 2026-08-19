@@ -1,0 +1,362 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > CategoriesManageTestTags</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.category.manage</a>
+</div>
+
+<h1>Coverage Summary for Class: CategoriesManageTestTags (com.georgeci.moneysurfer.feature.category.manage)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+</tr>
+<tr>
+  <td class="name">CategoriesManageTestTags</td>
+    <td class="coverageStat"/>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.category.manage
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.PaddingValues
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.lazy.LazyColumn
+&nbsp;import androidx.compose.foundation.lazy.items
+&nbsp;import androidx.compose.material3.Scaffold
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.georgeci.moneysurfer.domain.model.CategoryTree
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.CategoryId
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.CategoryType
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCategoryPalette
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferEmptyState
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferSkeletonRow
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferAddFab
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferSwipeAction
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferSwipeRevealRow
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbar
+&nbsp;import com.georgeci.moneysurfer.uikit.components.category.SurferCategoryManageCard
+&nbsp;import com.georgeci.moneysurfer.uikit.icons.SurferIcons
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferContentContainer
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferSafeInsets
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferTestTagAsId
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;import com.georgeci.moneysurfer.utils.HandleSideEffect
+&nbsp;import moneysurfer.feature.category.generated.resources.Res
+&nbsp;import moneysurfer.feature.category.generated.resources.categories_manage_add
+&nbsp;import moneysurfer.feature.category.generated.resources.categories_manage_edit
+&nbsp;import moneysurfer.feature.category.generated.resources.categories_manage_empty
+&nbsp;import moneysurfer.feature.category.generated.resources.categories_manage_remove
+&nbsp;import moneysurfer.feature.category.generated.resources.categories_manage_title
+&nbsp;import moneysurfer.feature.category.generated.resources.category_creation_type_expense
+&nbsp;import moneysurfer.feature.category.generated.resources.category_creation_type_income
+&nbsp;import moneysurfer.feature.category.generated.resources.category_creation_type_transfer
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;import org.koin.compose.viewmodel.koinViewModel
+&nbsp;
+&nbsp;/** Extra leading inset per nesting level. One level is all [CategoryTree.MAX_DEPTH] allows. */
+&nbsp;private val ChildIndent = 24.dp
+&nbsp;
+&nbsp;/** Stable selectors for the Categories management screen — see docs/testing/testing-strategy.md. */
+&nbsp;object CategoriesManageTestTags {
+&nbsp;    const val Root = &quot;categoriesManage:root&quot;
+&nbsp;    const val AddButton = &quot;categoriesManage:add&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun CategoriesManageScreen(
+&nbsp;    onNavigateBack: () -&gt; Unit,
+&nbsp;    onNavigateToCategoryCreation: () -&gt; Unit,
+&nbsp;    onNavigateToCategoryEdit: (CategoryId) -&gt; Unit,
+&nbsp;    onNavigateToCategoryDetails: (CategoryId) -&gt; Unit = {},
+&nbsp;    viewModel: CategoriesManageViewModel = koinViewModel(),
+&nbsp;) {
+&nbsp;    val state by viewModel.collectAsStateWithLifecycle()
+&nbsp;
+&nbsp;    viewModel.HandleSideEffect { effect -&gt;
+&nbsp;        when (effect) {
+&nbsp;            CategoriesManageEffect.NavigateBack -&gt; onNavigateBack()
+&nbsp;            CategoriesManageEffect.NavigateToCategoryCreation -&gt; onNavigateToCategoryCreation()
+&nbsp;            is CategoriesManageEffect.NavigateToCategoryDetails -&gt;
+&nbsp;                onNavigateToCategoryDetails(effect.categoryId)
+&nbsp;            is CategoriesManageEffect.NavigateToCategoryEdit -&gt; onNavigateToCategoryEdit(effect.categoryId)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    when (val current = state) {
+&nbsp;        CategoriesManageState.Loading -&gt; CategoriesManageLoading(onEvent = viewModel::onEvent)
+&nbsp;        is CategoriesManageState.Content -&gt; CategoriesManageContent(
+&nbsp;            state = current,
+&nbsp;            onEvent = viewModel::onEvent,
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun CategoriesManageLoading(onEvent: (CategoriesManageEvent) -&gt; Unit) {
+&nbsp;    Scaffold(
+&nbsp;        modifier = Modifier.surferSafeInsets(),
+&nbsp;        containerColor = AppTheme.materialColors.surface,
+&nbsp;        topBar = {
+&nbsp;            SurferToolbar(
+&nbsp;                title = stringResource(Res.string.categories_manage_title),
+&nbsp;                onBack = { onEvent(CategoriesManageEvent.OnBackClick) },
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) { padding -&gt;
+&nbsp;        Column(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .surferContentContainer()
+&nbsp;                .padding(padding)
+&nbsp;                .padding(horizontal = AppTheme.spacing.default, vertical = AppTheme.spacing.medium),
+&nbsp;            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.medium),
+&nbsp;        ) {
+&nbsp;            repeat(SKELETON_ROWS) {
+&nbsp;                SurferSkeletonRow()
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;private const val SKELETON_ROWS = 5
+&nbsp;
+&nbsp;/**
+&nbsp; * The tree, drawn from a state it is handed rather than one it resolves.
+&nbsp; *
+&nbsp; * `internal` for the Roborazzi captures in `androidHostTest`, which mount it with a state of their
+&nbsp; * own — see docs/testing/screenshot-tests.md.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;internal fun CategoriesManageContent(
+&nbsp;    state: CategoriesManageState.Content,
+&nbsp;    onEvent: (CategoriesManageEvent) -&gt; Unit,
+&nbsp;) {
+&nbsp;    Scaffold(
+&nbsp;        modifier = Modifier
+&nbsp;            .surferSafeInsets()
+&nbsp;            .testTag(CategoriesManageTestTags.Root)
+&nbsp;            .surferTestTagAsId(),
+&nbsp;        containerColor = AppTheme.materialColors.surface,
+&nbsp;        topBar = {
+&nbsp;            SurferToolbar(
+&nbsp;                title = stringResource(Res.string.categories_manage_title),
+&nbsp;                onBack = { onEvent(CategoriesManageEvent.OnBackClick) },
+&nbsp;            )
+&nbsp;        },
+&nbsp;        floatingActionButton = {
+&nbsp;            SurferAddFab(
+&nbsp;                label = stringResource(Res.string.categories_manage_add),
+&nbsp;                onClick = { onEvent(CategoriesManageEvent.OnAddCategoryClick) },
+&nbsp;                modifier = Modifier.testTag(CategoriesManageTestTags.AddButton),
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) { padding -&gt;
+&nbsp;        if (state.categories.isEmpty()) {
+&nbsp;            Box(
+&nbsp;                modifier = Modifier.fillMaxSize().surferContentContainer().padding(padding),
+&nbsp;                contentAlignment = Alignment.Center,
+&nbsp;            ) {
+&nbsp;                SurferEmptyState(
+&nbsp;                    title = stringResource(Res.string.categories_manage_empty),
+&nbsp;                    icon = SurferIcons.Category,
+&nbsp;                )
+&nbsp;            }
+&nbsp;            return@Scaffold
+&nbsp;        }
+&nbsp;
+&nbsp;        LazyColumn(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .surferContentContainer()
+&nbsp;                .padding(top = padding.calculateTopPadding()),
+&nbsp;            contentPadding = PaddingValues(
+&nbsp;                top = AppTheme.spacing.small,
+&nbsp;                bottom = padding.calculateBottomPadding() +
+&nbsp;                    AppTheme.spacing.xxxLarge + AppTheme.spacing.xLarge,
+&nbsp;            ),
+&nbsp;        ) {
+&nbsp;            items(state.categories, key = { it.id.value }) { category -&gt;
+&nbsp;                CategoryManageRow(
+&nbsp;                    category = category,
+&nbsp;                    deleteLabel = stringResource(Res.string.categories_manage_remove),
+&nbsp;                    editLabel = stringResource(Res.string.categories_manage_edit),
+&nbsp;                    onClick = { onEvent(CategoriesManageEvent.OnCategoryClick(category.id)) },
+&nbsp;                    onEditClick = { onEvent(CategoriesManageEvent.OnEditCategoryClick(category.id)) },
+&nbsp;                    onRemoveClick = { onEvent(CategoriesManageEvent.OnRemoveCategoryClick(category.id)) },
+&nbsp;                    modifier = Modifier
+&nbsp;                        .fillMaxWidth()
+&nbsp;                        .padding(
+&nbsp;                            // Children are indented under the parent they follow — the list is
+&nbsp;                            // already in tree order, so the indent is all the nesting needs.
+&nbsp;                            start = AppTheme.spacing.default + ChildIndent * category.depth,
+&nbsp;                            end = AppTheme.spacing.default,
+&nbsp;                        )
+&nbsp;                        .padding(vertical = AppTheme.spacing.xSmall),
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    state.pendingDelete?.let { pending -&gt;
+&nbsp;        DeleteCategoryDialog(
+&nbsp;            categoryName = pending.name,
+&nbsp;            childCount = pending.childCount,
+&nbsp;            onConfirm = { onEvent(CategoriesManageEvent.OnDeleteConfirm) },
+&nbsp;            onDismiss = { onEvent(CategoriesManageEvent.OnDeleteCancel) },
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun CategoryManageRow(
+&nbsp;    category: CategoryManageUi,
+&nbsp;    deleteLabel: String,
+&nbsp;    editLabel: String,
+&nbsp;    onClick: () -&gt; Unit,
+&nbsp;    onEditClick: () -&gt; Unit,
+&nbsp;    onRemoveClick: () -&gt; Unit,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    SurferSwipeRevealRow(
+&nbsp;        // Two actions now that tapping the row opens the detail screen instead of the editor —
+&nbsp;        // edit has to stay reachable from the list itself. 156dp is what two 72dp actions plus
+&nbsp;        // the gaps measure, matching AccountsManage.
+&nbsp;        revealWidth = 156.dp,
+&nbsp;        modifier = modifier,
+&nbsp;        actions = {
+&nbsp;            SurferSwipeAction(
+&nbsp;                icon = SurferIcons.Edit,
+&nbsp;                label = editLabel,
+&nbsp;                onClick = onEditClick,
+&nbsp;            )
+&nbsp;            SurferSwipeAction(
+&nbsp;                icon = SurferIcons.Delete,
+&nbsp;                label = deleteLabel,
+&nbsp;                onClick = onRemoveClick,
+&nbsp;                destructive = true,
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) {
+&nbsp;        CategoryManageCard(category = category, onClick = onClick)
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun CategoryManageCard(
+&nbsp;    category: CategoryManageUi,
+&nbsp;    onClick: () -&gt; Unit,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    val visual = SurferCategoryPalette.visualFor(
+&nbsp;        id = category.id.value,
+&nbsp;        iconKey = category.iconKey,
+&nbsp;        hue = category.hue,
+&nbsp;        systemKind = category.systemKind,
+&nbsp;    )
+&nbsp;    SurferCategoryManageCard(
+&nbsp;        name = category.name,
+&nbsp;        typeLabel = categoryTypeLabel(category.type),
+&nbsp;        icon = visual.icon,
+&nbsp;        tint = visual.tint,
+&nbsp;        onClick = onClick,
+&nbsp;        modifier = modifier,
+&nbsp;    )
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun categoryTypeLabel(type: CategoryType): String =
+&nbsp;    when (type) {
+&nbsp;        CategoryType.EXPENSE -&gt; stringResource(Res.string.category_creation_type_expense)
+&nbsp;        CategoryType.INCOME -&gt; stringResource(Res.string.category_creation_type_income)
+&nbsp;        CategoryType.TRANSFER -&gt; stringResource(Res.string.category_creation_type_transfer)
+&nbsp;    }
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun CategoriesManageContentPreview() {
+&nbsp;    AppTheme {
+&nbsp;        CategoriesManageContent(
+&nbsp;            state = CategoriesManageState.Content(
+&nbsp;                categories = listOf(
+&nbsp;                    CategoryManageUi(CategoryId(&quot;1&quot;), &quot;Food&quot;, CategoryType.EXPENSE),
+&nbsp;                    CategoryManageUi(
+&nbsp;                        id = CategoryId(&quot;2&quot;),
+&nbsp;                        name = &quot;Groceries&quot;,
+&nbsp;                        type = CategoryType.EXPENSE,
+&nbsp;                        parentId = CategoryId(&quot;1&quot;),
+&nbsp;                        depth = 1,
+&nbsp;                    ),
+&nbsp;                    CategoryManageUi(CategoryId(&quot;3&quot;), &quot;Salary&quot;, CategoryType.INCOME),
+&nbsp;                ),
+&nbsp;            ),
+&nbsp;            onEvent = {},
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

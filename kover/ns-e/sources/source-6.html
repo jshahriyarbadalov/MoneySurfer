@@ -1,0 +1,139 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > CategoryMonthlyTotalEntity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.db.entity</a>
+</div>
+
+<h1>Coverage Summary for Class: CategoryMonthlyTotalEntity (com.georgeci.moneysurfer.data.db.entity)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">CategoryMonthlyTotalEntity</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (22/22)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.db.entity
+&nbsp;
+&nbsp;import androidx.room.ColumnInfo
+&nbsp;
+&nbsp;/**
+&nbsp; * Projection returned by the per-month category aggregate query. Not a table — Room maps a
+&nbsp; * `GROUP BY` result onto it, so there is no `@Entity` and no schema footprint.
+&nbsp; *
+&nbsp; * [month] is an ISO `YYYY-MM` string, sliced straight out of `operationDate`. Slicing beats
+&nbsp; * re-deriving the month from `operationAt` because `operationDate` is the business date the
+&nbsp; * user assigned the transaction to — the same date budgets count it under.
+&nbsp; */
+<b class="fc">&nbsp;data class CategoryMonthlyTotalEntity(</b>
+<b class="fc">&nbsp;    @ColumnInfo(name = &quot;categoryId&quot;) val categoryId: String,</b>
+<b class="fc">&nbsp;    @ColumnInfo(name = &quot;month&quot;) val month: String,</b>
+<b class="fc">&nbsp;    @ColumnInfo(name = &quot;totalMinor&quot;) val totalMinor: Long,</b>
+<b class="fc">&nbsp;    @ColumnInfo(name = &quot;transactionCount&quot;) val transactionCount: Int,</b>
+&nbsp;)
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

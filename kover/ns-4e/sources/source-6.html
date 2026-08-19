@@ -1,0 +1,338 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > AboutTestTags</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.settings.about</a>
+</div>
+
+<h1>Coverage Summary for Class: AboutTestTags (com.georgeci.moneysurfer.feature.settings.about)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+</tr>
+<tr>
+  <td class="name">AboutTestTags</td>
+    <td class="coverageStat"/>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.settings.about
+&nbsp;
+&nbsp;import androidx.compose.foundation.Image
+&nbsp;import androidx.compose.foundation.background
+&nbsp;import androidx.compose.foundation.clickable
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.Row
+&nbsp;import androidx.compose.foundation.layout.Spacer
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.height
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.layout.size
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.shape.RoundedCornerShape
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material3.Icon
+&nbsp;import androidx.compose.material3.Scaffold
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.material3.TopAppBarDefaults
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.draw.clip
+&nbsp;import androidx.compose.ui.draw.shadow
+&nbsp;import androidx.compose.ui.platform.LocalUriHandler
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.text.style.TextAlign
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferPaneTopBar
+&nbsp;import com.georgeci.moneysurfer.uikit.components.settings.SurferSettingsChevron
+&nbsp;import com.georgeci.moneysurfer.uikit.components.settings.SurferSettingsGroup
+&nbsp;import com.georgeci.moneysurfer.uikit.components.settings.SurferSettingsRow
+&nbsp;import com.georgeci.moneysurfer.uikit.icons.SurferIcons
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferContentContainer
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferSafeInsets
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferTestTagAsId
+&nbsp;import com.georgeci.moneysurfer.uikit.semantics.SurferSemantics
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;import com.georgeci.moneysurfer.utils.HandleSideEffect
+&nbsp;import moneysurfer.feature.settings.generated.resources.Res
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_brand
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_chip_license
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_chip_made_by
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_contact_supporting
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_contact_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_copyright
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_github_supporting
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_github_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_licenses_supporting
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_licenses_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_privacy_supporting
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_privacy_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_section_help
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_section_legal
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_terms_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_title
+&nbsp;import moneysurfer.feature.settings.generated.resources.settings_about_version_format
+&nbsp;import moneysurfer.uikit.generated.resources.uikit_app_icon
+&nbsp;import org.jetbrains.compose.resources.painterResource
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;import org.koin.compose.viewmodel.koinViewModel
+&nbsp;import moneysurfer.uikit.generated.resources.Res as UikitRes
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun AboutScreen(
+&nbsp;    onNavigateBack: () -&gt; Unit,
+&nbsp;    onNavigateToLicenses: () -&gt; Unit,
+&nbsp;    viewModel: AboutViewModel = koinViewModel(),
+&nbsp;) {
+&nbsp;    val state by viewModel.collectAsStateWithLifecycle()
+&nbsp;    val uriHandler = LocalUriHandler.current
+&nbsp;
+&nbsp;    viewModel.HandleSideEffect { effect -&gt;
+&nbsp;        when (effect) {
+&nbsp;            AboutEffect.NavigateBack -&gt; onNavigateBack()
+&nbsp;            is AboutEffect.OpenUrl -&gt; uriHandler.openUri(effect.url)
+&nbsp;            is AboutEffect.OpenEmail -&gt; uriHandler.openUri(&quot;mailto:${effect.address}&quot;)
+&nbsp;            AboutEffect.NavigateToLicenses -&gt; onNavigateToLicenses()
+&nbsp;            AboutEffect.OpenStoreListing,
+&nbsp;            AboutEffect.OpenRegionPicker,
+&nbsp;            AboutEffect.NavigateToDiagnostic,
+&nbsp;            -&gt; Unit
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    AboutContent(state = state, onEvent = viewModel::onEvent)
+&nbsp;}
+&nbsp;
+&nbsp;object AboutTestTags {
+&nbsp;    const val Root = &quot;about:root&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun AboutContent(
+&nbsp;    state: AboutState,
+&nbsp;    onEvent: (AboutEvent) -&gt; Unit,
+&nbsp;) {
+&nbsp;    Scaffold(
+&nbsp;        modifier = Modifier
+&nbsp;            .surferSafeInsets()
+&nbsp;            .testTag(AboutTestTags.Root)
+&nbsp;            .surferTestTagAsId(),
+&nbsp;        containerColor = AppTheme.materialColors.surface,
+&nbsp;        topBar = {
+&nbsp;            SurferPaneTopBar(
+&nbsp;                title = stringResource(Res.string.settings_about_title),
+&nbsp;                onBack = { onEvent(AboutEvent.OnBackClick) },
+&nbsp;                colors = TopAppBarDefaults.topAppBarColors(
+&nbsp;                    containerColor = AppTheme.materialColors.surface,
+&nbsp;                    titleContentColor = AppTheme.materialColors.onSurface,
+&nbsp;                ),
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) { padding -&gt;
+&nbsp;        Column(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .surferContentContainer()
+&nbsp;                .padding(top = padding.calculateTopPadding())
+&nbsp;                .verticalScroll(rememberScrollState()),
+&nbsp;        ) {
+&nbsp;            AppIdentityHero(version = state.appVersion)
+&nbsp;
+&nbsp;            GitHubLinkRow(onClick = { onEvent(AboutEvent.OnGitHubClick) })
+&nbsp;
+&nbsp;            Spacer(Modifier.height(20.dp))
+&nbsp;
+&nbsp;            SurferSettingsGroup(title = stringResource(Res.string.settings_about_section_legal)) {
+&nbsp;                SurferSettingsRow(
+&nbsp;                    icon = SurferIcons.Receipt,
+&nbsp;                    title = stringResource(Res.string.settings_about_terms_title),
+&nbsp;                    onClick = { onEvent(AboutEvent.OnTermsClick) },
+&nbsp;                    trailing = { SurferSettingsChevron() },
+&nbsp;                )
+&nbsp;                SurferSettingsRow(
+&nbsp;                    icon = SurferIcons.Shield,
+&nbsp;                    title = stringResource(Res.string.settings_about_privacy_title),
+&nbsp;                    supportingText = stringResource(Res.string.settings_about_privacy_supporting),
+&nbsp;                    onClick = { onEvent(AboutEvent.OnPrivacyClick) },
+&nbsp;                    trailing = { SurferSettingsChevron() },
+&nbsp;                )
+&nbsp;                SurferSettingsRow(
+&nbsp;                    icon = SurferIcons.Code,
+&nbsp;                    title = stringResource(Res.string.settings_about_licenses_title),
+&nbsp;                    supportingText = stringResource(Res.string.settings_about_licenses_supporting),
+&nbsp;                    onClick = { onEvent(AboutEvent.OnLicensesClick) },
+&nbsp;                    trailing = { SurferSettingsChevron() },
+&nbsp;                )
+&nbsp;            }
+&nbsp;
+&nbsp;            SurferSettingsGroup(title = stringResource(Res.string.settings_about_section_help)) {
+&nbsp;                SurferSettingsRow(
+&nbsp;                    icon = SurferIcons.Mail,
+&nbsp;                    title = stringResource(Res.string.settings_about_contact_title),
+&nbsp;                    supportingText = stringResource(Res.string.settings_about_contact_supporting),
+&nbsp;                    onClick = { onEvent(AboutEvent.OnContactClick) },
+&nbsp;                    trailing = { SurferSettingsChevron() },
+&nbsp;                )
+&nbsp;            }
+&nbsp;
+&nbsp;            Spacer(Modifier.height(8.dp))
+&nbsp;            Text(
+&nbsp;                text = stringResource(Res.string.settings_about_copyright),
+&nbsp;                style = AppTheme.typography.bodySmall,
+&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;                textAlign = TextAlign.Center,
+&nbsp;                modifier = Modifier
+&nbsp;                    .fillMaxWidth()
+&nbsp;                    .padding(horizontal = 32.dp, vertical = 20.dp),
+&nbsp;            )
+&nbsp;            Spacer(Modifier.height(padding.calculateBottomPadding() + 28.dp))
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun AppIdentityHero(version: String) {
+&nbsp;    val colors = AppTheme.materialColors
+&nbsp;    Column(
+&nbsp;        modifier = Modifier
+&nbsp;            .fillMaxWidth()
+&nbsp;            .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 28.dp),
+&nbsp;        horizontalAlignment = Alignment.CenterHorizontally,
+&nbsp;        verticalArrangement = Arrangement.spacedBy(10.dp),
+&nbsp;    ) {
+&nbsp;        Image(
+&nbsp;            painter = painterResource(UikitRes.drawable.uikit_app_icon),
+&nbsp;            contentDescription = SurferSemantics.Decorative,
+&nbsp;            modifier = Modifier
+&nbsp;                .size(72.dp)
+&nbsp;                .shadow(elevation = 8.dp, shape = RoundedCornerShape(20.dp))
+&nbsp;                .clip(RoundedCornerShape(20.dp)),
+&nbsp;        )
+&nbsp;        Text(
+&nbsp;            text = stringResource(Res.string.settings_about_brand),
+&nbsp;            style = AppTheme.typography.titleLarge,
+&nbsp;            color = colors.onSurface,
+&nbsp;        )
+&nbsp;        Text(
+&nbsp;            text = stringResource(Res.string.settings_about_version_format, version),
+&nbsp;            style = AppTheme.typography.bodyMedium,
+&nbsp;            color = colors.onSurfaceVariant,
+&nbsp;        )
+&nbsp;        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+&nbsp;            HeroChip(text = stringResource(Res.string.settings_about_chip_made_by))
+&nbsp;            HeroChip(text = stringResource(Res.string.settings_about_chip_license))
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun GitHubLinkRow(onClick: () -&gt; Unit) {
+&nbsp;    val colors = AppTheme.materialColors
+&nbsp;    Row(
+&nbsp;        modifier = Modifier
+&nbsp;            .fillMaxWidth()
+&nbsp;            .padding(horizontal = 16.dp)
+&nbsp;            .clip(RoundedCornerShape(16.dp))
+&nbsp;            .background(colors.surfaceContainerHighest)
+&nbsp;            .clickable(onClick = onClick)
+&nbsp;            .padding(horizontal = 16.dp, vertical = 14.dp),
+&nbsp;        verticalAlignment = Alignment.CenterVertically,
+&nbsp;        horizontalArrangement = Arrangement.spacedBy(12.dp),
+&nbsp;    ) {
+&nbsp;        Icon(
+&nbsp;            imageVector = SurferIcons.Info,
+&nbsp;            contentDescription = SurferSemantics.Decorative,
+&nbsp;            tint = colors.onSurfaceVariant,
+&nbsp;        )
+&nbsp;        Column(modifier = Modifier.fillMaxWidth()) {
+&nbsp;            Text(
+&nbsp;                text = stringResource(Res.string.settings_about_github_title),
+&nbsp;                style = AppTheme.typography.titleSmall,
+&nbsp;                color = colors.onSurface,
+&nbsp;            )
+&nbsp;            Text(
+&nbsp;                text = stringResource(Res.string.settings_about_github_supporting),
+&nbsp;                style = AppTheme.typography.bodySmall,
+&nbsp;                color = colors.onSurfaceVariant,
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun HeroChip(text: String) {
+&nbsp;    val colors = AppTheme.materialColors
+&nbsp;    Box(
+&nbsp;        modifier = Modifier
+&nbsp;            .clip(RoundedCornerShape(999.dp))
+&nbsp;            .background(colors.surfaceContainerHighest)
+&nbsp;            .padding(horizontal = 10.dp, vertical = 4.dp),
+&nbsp;    ) {
+&nbsp;        Text(
+&nbsp;            text = text,
+&nbsp;            style = AppTheme.typography.labelMedium,
+&nbsp;            color = colors.onSurfaceVariant,
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

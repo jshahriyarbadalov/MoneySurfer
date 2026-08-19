@@ -1,0 +1,218 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > GoalFormatKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.goal</a>
+</div>
+
+<h1>Coverage Summary for Class: GoalFormatKt (com.georgeci.moneysurfer.feature.goal)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">GoalFormatKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    7.4%
+  </span>
+  <span class="absValue">
+    (8/108)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GoalFormatKt$WhenMappings</td>
+    <td class="coverageStat"/>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    7.4%
+  </span>
+  <span class="absValue">
+    (8/108)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.goal
+&nbsp;
+&nbsp;import com.georgeci.moneysurfer.domain.model.GoalStatus
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.Money
+&nbsp;import com.georgeci.moneysurfer.uikit.components.goal.SurferGoalStatus
+&nbsp;import kotlinx.datetime.LocalDate
+&nbsp;import moneysurfer.feature.goal.generated.resources.Res
+&nbsp;import moneysurfer.feature.goal.generated.resources.goal_status_active
+&nbsp;import moneysurfer.feature.goal.generated.resources.goal_status_archived
+&nbsp;import moneysurfer.feature.goal.generated.resources.goal_status_completed
+&nbsp;import moneysurfer.feature.goal.generated.resources.goal_status_paused
+&nbsp;import org.jetbrains.compose.resources.StringResource
+&nbsp;
+&nbsp;/** The design system carries its own status enum so `uikit` stays free of `domain`. */
+<b class="nc">&nbsp;internal fun GoalStatus.toUi(): SurferGoalStatus = when (this) {</b>
+<b class="nc">&nbsp;    GoalStatus.ACTIVE -&gt; SurferGoalStatus.Active</b>
+<b class="nc">&nbsp;    GoalStatus.COMPLETED -&gt; SurferGoalStatus.Completed</b>
+<b class="nc">&nbsp;    GoalStatus.PAUSED -&gt; SurferGoalStatus.Paused</b>
+<b class="nc">&nbsp;    GoalStatus.ARCHIVED -&gt; SurferGoalStatus.Archived</b>
+&nbsp;}
+&nbsp;
+<b class="nc">&nbsp;internal fun GoalStatus.labelRes(): StringResource = when (this) {</b>
+<b class="nc">&nbsp;    GoalStatus.ACTIVE -&gt; Res.string.goal_status_active</b>
+<b class="nc">&nbsp;    GoalStatus.COMPLETED -&gt; Res.string.goal_status_completed</b>
+<b class="nc">&nbsp;    GoalStatus.PAUSED -&gt; Res.string.goal_status_paused</b>
+<b class="nc">&nbsp;    GoalStatus.ARCHIVED -&gt; Res.string.goal_status_archived</b>
+&nbsp;}
+&nbsp;
+&nbsp;/** `05 Aug 2026` — the same shape the transaction screens use. */
+&nbsp;internal fun formatGoalDate(date: LocalDate): String {
+<b class="nc">&nbsp;    val month = date.month.name.lowercase().replaceFirstChar { it.uppercase() }.take(MONTH_ABBREVIATION)</b>
+<b class="nc">&nbsp;    val day = date.day.toString().padStart(2, &#39;0&#39;)</b>
+<b class="nc">&nbsp;    return &quot;$day $month ${date.year}&quot;</b>
+&nbsp;}
+&nbsp;
+&nbsp;private const val MONTH_ABBREVIATION = 3
+&nbsp;
+&nbsp;/**
+&nbsp; * Text-field input for goal amounts: digits and at most one decimal separator. Goal amounts are
+&nbsp; * never negative — the withdraw screen flips the sign itself — so a minus is simply dropped.
+&nbsp; */
+&nbsp;internal object GoalAmountInput {
+&nbsp;
+&nbsp;    fun sanitize(raw: String): String {
+&nbsp;        val digits = StringBuilder()
+&nbsp;        var separatorUsed = false
+&nbsp;        for (ch in raw) {
+&nbsp;            when {
+&nbsp;                ch.isDigit() -&gt; digits.append(ch)
+&nbsp;                (ch == &#39;.&#39; || ch == &#39;,&#39;) &amp;&amp; !separatorUsed -&gt; {
+&nbsp;                    separatorUsed = true
+&nbsp;                    digits.append(&#39;.&#39;)
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;        return digits.toString()
+&nbsp;    }
+&nbsp;
+&nbsp;    /** `null` while the field is empty or still half-typed (`&quot;.&quot;`). */
+&nbsp;    fun parse(value: String): Money? = value.toDoubleOrNull()
+&nbsp;        ?.takeIf { it &gt; 0.0 }
+&nbsp;        ?.let(Money::fromDouble)
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

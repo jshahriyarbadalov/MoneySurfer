@@ -1,0 +1,397 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > BudgetEditScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.budget.edit</a>
+</div>
+
+<h1>Coverage Summary for Class: BudgetEditScreenKt (com.georgeci.moneysurfer.feature.budget.edit)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">BudgetEditScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/474)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.budget.edit
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.Row
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.text.KeyboardOptions
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material3.OutlinedTextField
+&nbsp;import androidx.compose.material3.Scaffold
+&nbsp;import androidx.compose.material3.Switch
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.text.input.KeyboardType
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.georgeci.moneysurfer.domain.model.BudgetPeriod
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.BudgetId
+&nbsp;import com.georgeci.moneysurfer.feature.budget.budgetPeriodLabel
+&nbsp;import com.georgeci.moneysurfer.feature.budget.formatShortDate
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCategoryPalette
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferSectionLabel
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferSegmentedControl
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbar
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbarButtonAction
+&nbsp;import com.georgeci.moneysurfer.uikit.components.budget.SurferCategoryChip
+&nbsp;import com.georgeci.moneysurfer.uikit.components.budget.SurferCategoryChipGrid
+&nbsp;import com.georgeci.moneysurfer.uikit.components.budget.SurferPercentStepper
+&nbsp;import com.georgeci.moneysurfer.uikit.icons.SurferIcons
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferContentContainer
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferSafeInsets
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferTestTagAsId
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;import com.georgeci.moneysurfer.utils.AmountInputTransformation
+&nbsp;import com.georgeci.moneysurfer.utils.HandleSideEffect
+&nbsp;import moneysurfer.feature.budget.generated.resources.Res
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_alert_decrease
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_alert_increase
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_alert_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_amount_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_amount_required
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_categories_hint
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_categories_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_name_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_name_required
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_period_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_rollover_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_rollover_supporting
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_save
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_start_date_label
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_title_create
+&nbsp;import moneysurfer.feature.budget.generated.resources.budget_edit_title_edit
+&nbsp;import moneysurfer.feature.budget.generated.resources.budgets_all_categories
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;import org.koin.compose.viewmodel.koinViewModel
+&nbsp;import org.koin.core.parameter.parametersOf
+&nbsp;
+&nbsp;/** Stable selectors for the budget create/edit screen — see docs/testing/testing-strategy.md. */
+&nbsp;object BudgetEditTestTags {
+&nbsp;    const val Root = &quot;budgetEdit:root&quot;
+&nbsp;    const val NameField = &quot;budgetEdit:name&quot;
+&nbsp;    const val AmountField = &quot;budgetEdit:amount&quot;
+&nbsp;    const val SaveButton = &quot;budgetEdit:save&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+<b class="nc">&nbsp;fun BudgetEditScreen(</b>
+<b class="nc">&nbsp;    budgetId: BudgetId? = null,</b>
+&nbsp;    onNavigateBack: () -&gt; Unit,
+<b class="nc">&nbsp;    viewModel: BudgetEditViewModel = koinViewModel(</b>
+<b class="nc">&nbsp;        key = budgetId?.value ?: &quot;new&quot;,</b>
+<b class="nc">&nbsp;    ) { parametersOf(budgetId) },</b>
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val state by viewModel.collectAsStateWithLifecycle()</b>
+&nbsp;
+<b class="nc">&nbsp;    viewModel.HandleSideEffect { effect -&gt;</b>
+<b class="nc">&nbsp;        when (effect) {</b>
+<b class="nc">&nbsp;            BudgetEditEffect.NavigateBack -&gt; onNavigateBack()</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    BudgetEditContent(</b>
+<b class="nc">&nbsp;        state = state,</b>
+<b class="nc">&nbsp;        isEditing = budgetId != null,</b>
+<b class="nc">&nbsp;        onEvent = viewModel::onEvent,</b>
+&nbsp;    )
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun BudgetEditContent(
+&nbsp;    state: BudgetEditState,
+&nbsp;    isEditing: Boolean,
+&nbsp;    onEvent: (BudgetEditEvent) -&gt; Unit,
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    Scaffold(</b>
+<b class="nc">&nbsp;        modifier = Modifier</b>
+<b class="nc">&nbsp;            .surferSafeInsets()</b>
+<b class="nc">&nbsp;            .testTag(BudgetEditTestTags.Root)</b>
+<b class="nc">&nbsp;            .surferTestTagAsId(),</b>
+<b class="nc">&nbsp;        containerColor = AppTheme.materialColors.surface,</b>
+<b class="nc">&nbsp;        topBar = {</b>
+&nbsp;            SurferToolbar(
+&nbsp;                title = stringResource(
+&nbsp;                    if (isEditing) Res.string.budget_edit_title_edit else Res.string.budget_edit_title_create,
+&nbsp;                ),
+&nbsp;                onBack = { onEvent(BudgetEditEvent.OnBackClick) },
+&nbsp;                actions = {
+&nbsp;                    SurferToolbarButtonAction(
+&nbsp;                        icon = SurferIcons.Check,
+&nbsp;                        text = stringResource(Res.string.budget_edit_save),
+&nbsp;                        onClick = { onEvent(BudgetEditEvent.OnSaveClick) },
+&nbsp;                        enabled = state.canSave,
+&nbsp;                        modifier = Modifier
+&nbsp;                            .testTag(BudgetEditTestTags.SaveButton),
+&nbsp;                    )
+&nbsp;                },
+&nbsp;            )
+&nbsp;        },
+<b class="nc">&nbsp;    ) { padding -&gt;</b>
+&nbsp;        Column(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .surferContentContainer()
+&nbsp;                .padding(padding)
+&nbsp;                .verticalScroll(rememberScrollState())
+&nbsp;                .padding(horizontal = AppTheme.spacing.default, vertical = AppTheme.spacing.medium),
+&nbsp;            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.default),
+&nbsp;        ) {
+&nbsp;            OutlinedTextField(
+&nbsp;                value = state.name,
+&nbsp;                onValueChange = { onEvent(BudgetEditEvent.OnNameChanged(it)) },
+&nbsp;                label = { Text(stringResource(Res.string.budget_edit_name_label)) },
+&nbsp;                isError = state.nameMissing,
+&nbsp;                supportingText = if (state.nameMissing) {
+&nbsp;                    { Text(stringResource(Res.string.budget_edit_name_required)) }
+&nbsp;                } else {
+&nbsp;                    null
+&nbsp;                },
+&nbsp;                singleLine = true,
+&nbsp;                modifier = Modifier
+&nbsp;                    .fillMaxWidth()
+&nbsp;                    .testTag(BudgetEditTestTags.NameField),
+&nbsp;            )
+&nbsp;
+&nbsp;            OutlinedTextField(
+&nbsp;                value = state.amount,
+&nbsp;                onValueChange = { input -&gt;
+&nbsp;                    AmountInputTransformation.validateAndNormalize(input)?.let {
+&nbsp;                        onEvent(BudgetEditEvent.OnAmountChanged(it))
+&nbsp;                    }
+&nbsp;                },
+&nbsp;                label = { Text(stringResource(Res.string.budget_edit_amount_label)) },
+&nbsp;                isError = state.amountMissing,
+&nbsp;                supportingText = if (state.amountMissing) {
+&nbsp;                    { Text(stringResource(Res.string.budget_edit_amount_required)) }
+&nbsp;                } else {
+&nbsp;                    null
+&nbsp;                },
+&nbsp;                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+&nbsp;                singleLine = true,
+&nbsp;                modifier = Modifier
+&nbsp;                    .fillMaxWidth()
+&nbsp;                    .testTag(BudgetEditTestTags.AmountField),
+&nbsp;            )
+&nbsp;
+&nbsp;            SurferSectionLabel(stringResource(Res.string.budget_edit_period_label))
+&nbsp;            SurferSegmentedControl(
+&nbsp;                options = BudgetPeriod.entries,
+&nbsp;                selected = state.period,
+&nbsp;                label = { budgetPeriodLabel(it) },
+&nbsp;                onSelect = { onEvent(BudgetEditEvent.OnPeriodChanged(it)) },
+&nbsp;            )
+&nbsp;
+&nbsp;            Row(verticalAlignment = Alignment.CenterVertically) {
+&nbsp;                Text(
+&nbsp;                    text = stringResource(Res.string.budget_edit_start_date_label),
+&nbsp;                    style = AppTheme.typography.bodyMedium,
+&nbsp;                    color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;                    modifier = Modifier.weight(1f),
+&nbsp;                )
+&nbsp;                Text(
+&nbsp;                    text = formatShortDate(state.startDate),
+&nbsp;                    style = AppTheme.typography.bodyLarge,
+&nbsp;                    color = AppTheme.materialColors.onSurface,
+&nbsp;                )
+&nbsp;            }
+&nbsp;
+&nbsp;            SurferSectionLabel(stringResource(Res.string.budget_edit_categories_label))
+&nbsp;            SurferCategoryChipGrid(
+&nbsp;                categories = state.categoryOptions.map { category -&gt;
+&nbsp;                    val visual = SurferCategoryPalette.visualFor(
+&nbsp;                        id = category.id,
+&nbsp;                        iconKey = category.iconKey,
+&nbsp;                        hue = category.hue,
+&nbsp;                        systemKind = category.systemKind,
+&nbsp;                    )
+&nbsp;                    SurferCategoryChip(
+&nbsp;                        id = category.id,
+&nbsp;                        name = category.name,
+&nbsp;                        icon = visual.icon,
+&nbsp;                        tint = visual.tint,
+&nbsp;                    )
+&nbsp;                },
+&nbsp;                selectedIds = state.selectedCategoryIds,
+&nbsp;                allCategoriesLabel = stringResource(Res.string.budgets_all_categories),
+&nbsp;                onToggle = { onEvent(BudgetEditEvent.OnCategoryToggled(it)) },
+&nbsp;                onSelectAllCategories = { onEvent(BudgetEditEvent.OnAllCategoriesSelected) },
+&nbsp;            )
+&nbsp;            Text(
+&nbsp;                text = stringResource(Res.string.budget_edit_categories_hint),
+&nbsp;                style = AppTheme.typography.bodySmall,
+&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;            )
+&nbsp;
+&nbsp;            Row(verticalAlignment = Alignment.CenterVertically) {
+&nbsp;                Text(
+&nbsp;                    text = stringResource(Res.string.budget_edit_alert_label),
+&nbsp;                    style = AppTheme.typography.bodyMedium,
+&nbsp;                    color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;                    modifier = Modifier.weight(1f),
+&nbsp;                )
+&nbsp;                SurferPercentStepper(
+&nbsp;                    value = state.alertPercent,
+&nbsp;                    onValueChange = { onEvent(BudgetEditEvent.OnAlertPercentChanged(it)) },
+&nbsp;                    decreaseContentDescription = stringResource(Res.string.budget_edit_alert_decrease),
+&nbsp;                    increaseContentDescription = stringResource(Res.string.budget_edit_alert_increase),
+&nbsp;                )
+&nbsp;            }
+&nbsp;
+&nbsp;            Row(verticalAlignment = Alignment.CenterVertically) {
+&nbsp;                Column(modifier = Modifier.weight(1f)) {
+&nbsp;                    Text(
+&nbsp;                        text = stringResource(Res.string.budget_edit_rollover_label),
+&nbsp;                        style = AppTheme.typography.bodyLarge,
+&nbsp;                        color = AppTheme.materialColors.onSurface,
+&nbsp;                    )
+&nbsp;                    Text(
+&nbsp;                        text = stringResource(Res.string.budget_edit_rollover_supporting),
+&nbsp;                        style = AppTheme.typography.bodySmall,
+&nbsp;                        color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;                    )
+&nbsp;                }
+&nbsp;                Switch(
+&nbsp;                    checked = state.rollover,
+&nbsp;                    onCheckedChange = { onEvent(BudgetEditEvent.OnRolloverChanged(it)) },
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun BudgetEditContentPreview() {
+&nbsp;    AppTheme {
+&nbsp;        BudgetEditContent(
+&nbsp;            state = BudgetEditState(name = &quot;Groceries&quot;, amount = &quot;400&quot;),
+&nbsp;            isEditing = false,
+&nbsp;            onEvent = {},
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

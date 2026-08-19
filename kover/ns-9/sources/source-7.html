@@ -1,0 +1,177 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > DebugConfigSourceImpl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.config</a>
+</div>
+
+<h1>Coverage Summary for Class: DebugConfigSourceImpl (com.georgeci.moneysurfer.data.config)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">DebugConfigSourceImpl</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (6/7)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    90%
+  </span>
+  <span class="absValue">
+    (9/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.7%
+  </span>
+  <span class="absValue">
+    (67/70)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.config
+&nbsp;
+&nbsp;import androidx.datastore.core.DataStore
+&nbsp;import androidx.datastore.preferences.core.Preferences
+&nbsp;import androidx.datastore.preferences.core.stringPreferencesKey
+&nbsp;import com.georgeci.moneysurfer.appconfig.ConfigKey
+&nbsp;import com.georgeci.moneysurfer.appconfig.DebugConfigSource
+&nbsp;import com.georgeci.moneysurfer.appconfig.LayerValue
+&nbsp;import com.georgeci.moneysurfer.appconfig.layerValueOf
+&nbsp;import kotlinx.coroutines.CoroutineScope
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;
+&nbsp;/** File name of the debug-overrides store. Deliberately not the app&#39;s settings file. */
+&nbsp;internal const val DEBUG_OVERRIDES_FILE_NAME = &quot;moneysurfer_debug_overrides.preferences_pb&quot;
+&nbsp;
+&nbsp;/**
+&nbsp; * QA overrides on their own DataStore file, so resetting them never touches user settings and they
+&nbsp; * stay out of backup/export.
+&nbsp; *
+&nbsp; * The store is **not** a Koin binding: a second unqualified `DataStore&lt;Preferences&gt;` would collide
+&nbsp; * with the app&#39;s own one in `sharedPlatformModule` and both layers would end up reading the same
+&nbsp; * file. Each platform&#39;s `createDebugConfigSource(...)` builds it and hands it straight to this
+&nbsp; * constructor.
+&nbsp; *
+&nbsp; * Values are stored under the bare key name — the file is dedicated, so there is nothing to
+&nbsp; * namespace against.
+&nbsp; */
+<b class="fc">&nbsp;class DebugConfigSourceImpl(</b>
+&nbsp;    dataStore: DataStore&lt;Preferences&gt;,
+&nbsp;    scope: CoroutineScope,
+&nbsp;) : DebugConfigSource {
+&nbsp;
+<b class="fc">&nbsp;    private val mirror = PreferencesMirror(dataStore, scope)</b>
+&nbsp;
+<b class="fc">&nbsp;    override val isActive: Boolean = true</b>
+&nbsp;
+<b class="fc">&nbsp;    override fun &lt;T : Any&gt; peek(key: ConfigKey&lt;T&gt;): LayerValue&lt;T&gt; = key.layerValueOf(mirror.raw(key.name))</b>
+&nbsp;
+<b class="fc">&nbsp;    override val changes: Flow&lt;Unit&gt; = mirror.changes</b>
+&nbsp;
+<b class="fc">&nbsp;    override suspend fun hydrate() = mirror.hydrate()</b>
+&nbsp;
+<b class="nc">&nbsp;    override val isDegraded: Boolean get() = mirror.isDegraded</b>
+&nbsp;
+&nbsp;    override suspend fun override(key: ConfigKey&lt;*&gt;, raw: String) {
+<b class="fc">&nbsp;        mirror.edit { preferences -&gt; preferences[stringPreferencesKey(key.name)] = raw }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun clear(key: ConfigKey&lt;*&gt;) {
+<b class="fc">&nbsp;        mirror.edit { preferences -&gt; preferences.remove(stringPreferencesKey(key.name)) }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun clearAll() {
+<b class="fc">&nbsp;        mirror.edit { preferences -&gt; preferences.clear() }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

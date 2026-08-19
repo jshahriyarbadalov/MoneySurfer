@@ -1,0 +1,305 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > ExchangeRateRepositoryImpl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.repository</a>
+</div>
+
+<h1>Coverage Summary for Class: ExchangeRateRepositoryImpl (com.georgeci.moneysurfer.data.repository)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">ExchangeRateRepositoryImpl</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    87.5%
+  </span>
+  <span class="absValue">
+    (14/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (29/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    97.3%
+  </span>
+  <span class="absValue">
+    (248/255)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$isStale$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$observe-MpYtP3o$$inlined$map$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$observe-MpYtP3o$$inlined$map$1$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$observe-MpYtP3o$$inlined$map$1$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$observe-MpYtP3o$$inlined$map$1$2$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">ExchangeRateRepositoryImpl$refreshIfStale$1</td>
+    <td class="coverageStat"/>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    63.6%
+  </span>
+  <span class="absValue">
+    (7/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    87.5%
+  </span>
+  <span class="absValue">
+    (14/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96.7%
+  </span>
+  <span class="absValue">
+    (29/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96.9%
+  </span>
+  <span class="absValue">
+    (248/256)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.repository
+&nbsp;
+&nbsp;import co.touchlab.kermit.Logger
+&nbsp;import com.georgeci.moneysurfer.data.db.dao.ExchangeRateDao
+&nbsp;import com.georgeci.moneysurfer.data.db.entity.ExchangeRateEntity
+&nbsp;import com.georgeci.moneysurfer.domain.model.ExchangeRateTable
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.ClockUseCase
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.CurrencyCode
+&nbsp;import com.georgeci.moneysurfer.domain.repositories.ExchangeRateRemoteSource
+&nbsp;import com.georgeci.moneysurfer.domain.repositories.ExchangeRateRepository
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;import kotlinx.coroutines.flow.map
+&nbsp;import org.koin.core.annotation.Single
+&nbsp;import kotlin.time.Duration
+&nbsp;import kotlin.time.Duration.Companion.hours
+&nbsp;import kotlin.time.Instant
+&nbsp;
+&nbsp;/**
+&nbsp; * Room-backed FX cache in front of [ExchangeRateRemoteSource].
+&nbsp; *
+&nbsp; * Refresh policy: at most one fetch per [REFRESH_INTERVAL] per base currency, triggered by whoever
+&nbsp; * observes the rates (in practice the dashboard, on open). Daily is the natural cadence — the
+&nbsp; * reference feeds this reads publish once a business day — and it keeps a backgrounded app that
+&nbsp; * gets resumed twenty times from making twenty requests.
+&nbsp; *
+&nbsp; * Everything else about failure is deliberately quiet: an unreachable provider leaves the previous
+&nbsp; * table in place, and the dashboard keeps showing it with its own &quot;as of&quot; date.
+&nbsp; */
+<b class="fc">&nbsp;@Single(binds = [ExchangeRateRepository::class])</b>
+&nbsp;class ExchangeRateRepositoryImpl(
+<b class="fc">&nbsp;    private val dao: ExchangeRateDao,</b>
+<b class="fc">&nbsp;    private val remoteSource: ExchangeRateRemoteSource,</b>
+<b class="fc">&nbsp;    private val clock: ClockUseCase,</b>
+&nbsp;) : ExchangeRateRepository {
+&nbsp;
+<b class="fc">&nbsp;    private val log = Logger.withTag(TAG)</b>
+&nbsp;
+&nbsp;    override fun observe(base: CurrencyCode): Flow&lt;ExchangeRateTable?&gt; =
+<b class="fc">&nbsp;        dao.observeByBase(base.value).map { rows -&gt; rows.toTable(base) }</b>
+&nbsp;
+&nbsp;    override suspend fun refreshIfStale(base: CurrencyCode) {
+<b class="fc">&nbsp;        if (!isStale(base)) return</b>
+<b class="fc">&nbsp;        val fetched = remoteSource.fetchLatest(base)</b>
+<b class="fc">&nbsp;        if (fetched == null) {</b>
+<b class="fc">&nbsp;            log.i { &quot;[refresh] provider gave nothing for ${base.value} — keeping cache&quot; }</b>
+&nbsp;            return
+&nbsp;        }
+<b class="fc">&nbsp;        val fetchedAt = clock.now().toEpochMilliseconds()</b>
+<b class="fc">&nbsp;        dao.replaceForBase(base.value, fetched.toEntities(fetchedAt))</b>
+<b class="fc">&nbsp;        log.i { &quot;[refresh] cached ${fetched.rates.size} rates for ${base.value} asOf=${fetched.asOf}&quot; }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private suspend fun isStale(base: CurrencyCode): Boolean {
+<b class="fc">&nbsp;        val lastFetchedAt = dao.lastFetchedAt(base.value) ?: return true</b>
+<b class="fc">&nbsp;        return clock.now() - Instant.fromEpochMilliseconds(lastFetchedAt) &gt;= REFRESH_INTERVAL</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun List&lt;ExchangeRateEntity&gt;.toTable(base: CurrencyCode): ExchangeRateTable? {
+<b class="fc">&nbsp;        if (isEmpty()) return null</b>
+<b class="fc">&nbsp;        return ExchangeRateTable(</b>
+<b class="fc">&nbsp;            baseCurrency = base,</b>
+<b class="fc">&nbsp;            rates = associate { CurrencyCode(it.currency) to it.rate },</b>
+&nbsp;            // Every row of one fetch carries the same publication moment; the newest wins so a
+&nbsp;            // half-written table (an interrupted replace) still reports the date it can back up.
+<b class="pc">&nbsp;            asOf = Instant.fromEpochMilliseconds(maxOf { it.asOf }),</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun ExchangeRateTable.toEntities(fetchedAt: Long): List&lt;ExchangeRateEntity&gt; =
+<b class="fc">&nbsp;        rates.map { (currency, rate) -&gt;</b>
+<b class="fc">&nbsp;            ExchangeRateEntity(</b>
+<b class="fc">&nbsp;                baseCurrency = baseCurrency.value,</b>
+<b class="fc">&nbsp;                currency = currency.value,</b>
+<b class="fc">&nbsp;                rate = rate,</b>
+<b class="fc">&nbsp;                asOf = asOf.toEpochMilliseconds(),</b>
+<b class="fc">&nbsp;                fetchedAt = fetchedAt,</b>
+<b class="fc">&nbsp;            )</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    private companion object {
+&nbsp;        const val TAG = &quot;ExchangeRateRepository&quot;
+&nbsp;
+&nbsp;        /** Staleness threshold: the reference feeds publish daily, so anything younger is current. */
+<b class="pc">&nbsp;        val REFRESH_INTERVAL: Duration = 24.hours</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

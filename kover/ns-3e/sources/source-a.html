@@ -1,0 +1,212 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > DashboardBalanceWidgetKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.dashboard</a>
+</div>
+
+<h1>Coverage Summary for Class: DashboardBalanceWidgetKt (com.georgeci.moneysurfer.feature.dashboard)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">DashboardBalanceWidgetKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65%
+  </span>
+  <span class="absValue">
+    (13/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90%
+  </span>
+  <span class="absValue">
+    (27/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    87.1%
+  </span>
+  <span class="absValue">
+    (310/356)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.dashboard
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.georgeci.moneysurfer.uikit.widgets.SurferBalanceFootnote
+&nbsp;import com.georgeci.moneysurfer.uikit.widgets.SurferBalanceTrend
+&nbsp;import com.georgeci.moneysurfer.uikit.widgets.SurferBalanceVariant
+&nbsp;import com.georgeci.moneysurfer.uikit.widgets.SurferBalanceWidget
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.Res
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.dashboard_balance_empty_text
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.dashboard_balance_other_currencies
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.dashboard_balance_rates_as_of
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.dashboard_balance_title
+&nbsp;import moneysurfer.feature.dashboard.generated.resources.dashboard_balance_trend_month
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;
+&nbsp;/**
+&nbsp; * The headline total, what qualifies it, and how it got there.
+&nbsp; *
+&nbsp; * Lives beside the other per-widget files rather than in `DashboardScreen` because the card now
+&nbsp; * assembles three separate things out of the state — the figure, one of three footnotes, and the
+&nbsp; * month&#39;s movement — and each of them is a decision worth reading on its own.
+&nbsp; *
+&nbsp; * [variant] stays a raw key until it reaches the widget that defines the treatments: see
+&nbsp; * [DashboardWidget].
+&nbsp; */
+&nbsp;@Composable
+<b class="pc">&nbsp;internal fun BalanceWidget(state: DashboardState.Content, variant: String?) {</b>
+<b class="fc">&nbsp;    SurferBalanceWidget(</b>
+<b class="fc">&nbsp;        title = stringResource(Res.string.dashboard_balance_title),</b>
+<b class="fc">&nbsp;        balance = state.formattedTotalBalance ?: &quot;—&quot;,</b>
+<b class="fc">&nbsp;        variant = SurferBalanceVariant.fromKey(variant),</b>
+<b class="fc">&nbsp;        footnote = balanceFootnote(state),</b>
+<b class="fc">&nbsp;        trend = balanceTrend(state),</b>
+<b class="fc">&nbsp;        modifier = Modifier</b>
+<b class="fc">&nbsp;            .fillMaxWidth()</b>
+<b class="fc">&nbsp;            .padding(horizontal = 16.dp)</b>
+<b class="fc">&nbsp;            .testTag(DashboardTestTags.Balance),</b>
+&nbsp;    )
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;/**
+&nbsp; * Line under the headline balance. No total at all wins over everything; after that come the two
+&nbsp; * things that qualify the headline — balances no rate could absorb, then how old the rates that
+&nbsp; * built it are. Only one of them fits, and the reader who might misread the figure needs the first.
+&nbsp; *
+&nbsp; * The month delta is not in this list: it lives in [balanceTrend], so a multi-currency workspace
+&nbsp; * gets its trend *and* the &quot;as of&quot; line rather than only the one that sorted higher here.
+&nbsp; */
+&nbsp;@Composable
+<b class="fc">&nbsp;private fun balanceFootnote(state: DashboardState.Content): SurferBalanceFootnote? = when {</b>
+<b class="fc">&nbsp;    state.formattedTotalBalance == null -&gt;</b>
+<b class="fc">&nbsp;        SurferBalanceFootnote.Empty(stringResource(Res.string.dashboard_balance_empty_text))</b>
+<b class="pc">&nbsp;    state.otherCurrencyTotals.isNotEmpty() -&gt; SurferBalanceFootnote.Note(</b>
+<b class="nc">&nbsp;        stringResource(</b>
+<b class="nc">&nbsp;            Res.string.dashboard_balance_other_currencies,</b>
+<b class="nc">&nbsp;            state.otherCurrencyTotals.joinToString(&quot; · &quot;),</b>
+&nbsp;        ),
+&nbsp;    )
+<b class="fc">&nbsp;    state.ratesAsOf != null -&gt; SurferBalanceFootnote.Note(</b>
+<b class="fc">&nbsp;        stringResource(Res.string.dashboard_balance_rates_as_of, state.ratesAsOf),</b>
+&nbsp;    )
+<b class="fc">&nbsp;    else -&gt; null</b>
+&nbsp;}
+&nbsp;
+&nbsp;/**
+&nbsp; * The balance card&#39;s movement half — the month delta as a sentence, and the curve it moved along.
+&nbsp; * Null when the view model found nothing honest to say about either; the widget then draws the
+&nbsp; * figure alone, as it did before the trend existed.
+&nbsp; */
+&nbsp;@Composable
+<b class="fc">&nbsp;private fun balanceTrend(state: DashboardState.Content): SurferBalanceTrend? {</b>
+<b class="fc">&nbsp;    val delta = state.formattedTrendDelta</b>
+<b class="pc">&nbsp;    if (delta == null &amp;&amp; state.balanceSeries.size &lt; 2) return null</b>
+<b class="fc">&nbsp;    return SurferBalanceTrend(</b>
+<b class="pc">&nbsp;        text = delta?.let { stringResource(Res.string.dashboard_balance_trend_month, it) },</b>
+<b class="fc">&nbsp;        series = state.balanceSeries,</b>
+<b class="fc">&nbsp;        isNegative = state.isTrendDeltaNegative,</b>
+&nbsp;    )
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

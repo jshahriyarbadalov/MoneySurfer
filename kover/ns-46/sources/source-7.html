@@ -1,0 +1,261 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > GoalsTestTags</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.goal.list</a>
+</div>
+
+<h1>Coverage Summary for Class: GoalsTestTags (com.georgeci.moneysurfer.feature.goal.list)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+</tr>
+<tr>
+  <td class="name">GoalsTestTags</td>
+    <td class="coverageStat"/>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.goal.list
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.PaddingValues
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.lazy.LazyColumn
+&nbsp;import androidx.compose.foundation.lazy.items
+&nbsp;import androidx.compose.material3.Scaffold
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.georgeci.moneysurfer.domain.model.GoalStatus
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.GoalId
+&nbsp;import com.georgeci.moneysurfer.feature.goal.formatGoalDate
+&nbsp;import com.georgeci.moneysurfer.feature.goal.labelRes
+&nbsp;import com.georgeci.moneysurfer.feature.goal.toUi
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferEmptyState
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferAddFab
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbar
+&nbsp;import com.georgeci.moneysurfer.uikit.components.goal.SurferGoalCard
+&nbsp;import com.georgeci.moneysurfer.uikit.icons.SurferIcons
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferContentContainer
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferSafeInsets
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferTestTagAsId
+&nbsp;import com.georgeci.moneysurfer.uikit.preview.SurferComponentPreview
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;import com.georgeci.moneysurfer.utils.AsyncState
+&nbsp;import com.georgeci.moneysurfer.utils.HandleSideEffect
+&nbsp;import kotlinx.datetime.LocalDate
+&nbsp;import moneysurfer.feature.goal.generated.resources.Res
+&nbsp;import moneysurfer.feature.goal.generated.resources.goals_add
+&nbsp;import moneysurfer.feature.goal.generated.resources.goals_card_deadline
+&nbsp;import moneysurfer.feature.goal.generated.resources.goals_empty_subtitle
+&nbsp;import moneysurfer.feature.goal.generated.resources.goals_empty_title
+&nbsp;import moneysurfer.feature.goal.generated.resources.goals_title
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;import org.koin.compose.viewmodel.koinViewModel
+&nbsp;
+&nbsp;/**
+&nbsp; * Stable selectors for the Goals list — see docs/testing/testing-strategy.md.
+&nbsp; *
+&nbsp; * The FAB is always composed, so on an empty list it sits alongside the empty-state CTA that
+&nbsp; * fires the same event. [AddButton] names the FAB, which is the one reachable in both states;
+&nbsp; * the empty-state CTA carries no tag because no flow needs to single it out. Add one — through
+&nbsp; * `SurferEmptyState`&#39;s `modifier` — if that changes.
+&nbsp; */
+&nbsp;object GoalsTestTags {
+&nbsp;    const val Root = &quot;goals:root&quot;
+&nbsp;    const val AddButton = &quot;goals:add&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun GoalsScreen(
+&nbsp;    onNavigateBack: () -&gt; Unit,
+&nbsp;    onNavigateToGoalCreation: () -&gt; Unit,
+&nbsp;    onNavigateToGoalDetails: (GoalId) -&gt; Unit,
+&nbsp;    viewModel: GoalsViewModel = koinViewModel(),
+&nbsp;) {
+&nbsp;    val state by viewModel.collectAsStateWithLifecycle()
+&nbsp;
+&nbsp;    viewModel.HandleSideEffect { effect -&gt;
+&nbsp;        when (effect) {
+&nbsp;            GoalsEffect.NavigateBack -&gt; onNavigateBack()
+&nbsp;            GoalsEffect.NavigateToGoalCreation -&gt; onNavigateToGoalCreation()
+&nbsp;            is GoalsEffect.NavigateToGoalDetails -&gt; onNavigateToGoalDetails(effect.goalId)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    GoalsContent(
+&nbsp;        goals = (state as? AsyncState.Content)?.value?.goals.orEmpty(),
+&nbsp;        isLoading = state is AsyncState.Loading,
+&nbsp;        onEvent = viewModel::onEvent,
+&nbsp;    )
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun GoalsContent(
+&nbsp;    goals: List&lt;GoalListItem&gt;,
+&nbsp;    isLoading: Boolean,
+&nbsp;    onEvent: (GoalsEvent) -&gt; Unit,
+&nbsp;) {
+&nbsp;    Scaffold(
+&nbsp;        modifier = Modifier
+&nbsp;            .surferSafeInsets()
+&nbsp;            .testTag(GoalsTestTags.Root)
+&nbsp;            .surferTestTagAsId(),
+&nbsp;        containerColor = AppTheme.materialColors.surface,
+&nbsp;        topBar = {
+&nbsp;            SurferToolbar(
+&nbsp;                title = stringResource(Res.string.goals_title),
+&nbsp;                onBack = { onEvent(GoalsEvent.OnBackClick) },
+&nbsp;            )
+&nbsp;        },
+&nbsp;        floatingActionButton = {
+&nbsp;            val addLabel = stringResource(Res.string.goals_add)
+&nbsp;            SurferAddFab(
+&nbsp;                label = addLabel,
+&nbsp;                onClick = { onEvent(GoalsEvent.OnAddGoalClick) },
+&nbsp;                modifier = Modifier.testTag(GoalsTestTags.AddButton),
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) { padding -&gt;
+&nbsp;        when {
+&nbsp;            isLoading -&gt; Box(modifier = Modifier.fillMaxSize().padding(padding))
+&nbsp;            goals.isEmpty() -&gt; Box(
+&nbsp;                modifier = Modifier.fillMaxSize().surferContentContainer().padding(padding),
+&nbsp;                contentAlignment = Alignment.Center,
+&nbsp;            ) {
+&nbsp;                SurferEmptyState(
+&nbsp;                    icon = SurferIcons.Savings,
+&nbsp;                    title = stringResource(Res.string.goals_empty_title),
+&nbsp;                    subtitle = stringResource(Res.string.goals_empty_subtitle),
+&nbsp;                    actionLabel = stringResource(Res.string.goals_add),
+&nbsp;                    onActionClick = { onEvent(GoalsEvent.OnAddGoalClick) },
+&nbsp;                )
+&nbsp;            }
+&nbsp;
+&nbsp;            else -&gt; GoalsList(goals = goals, padding = padding, onEvent = onEvent)
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun GoalsList(
+&nbsp;    goals: List&lt;GoalListItem&gt;,
+&nbsp;    padding: PaddingValues,
+&nbsp;    onEvent: (GoalsEvent) -&gt; Unit,
+&nbsp;) {
+&nbsp;    LazyColumn(
+&nbsp;        modifier = Modifier.fillMaxSize().surferContentContainer().padding(padding),
+&nbsp;        contentPadding = PaddingValues(
+&nbsp;            start = AppTheme.spacing.default,
+&nbsp;            end = AppTheme.spacing.default,
+&nbsp;            top = AppTheme.spacing.small,
+&nbsp;            bottom = AppTheme.spacing.xxLarge,
+&nbsp;        ),
+&nbsp;    ) {
+&nbsp;        items(goals, key = { it.id.value }) { goal -&gt;
+&nbsp;            Box(modifier = Modifier.padding(bottom = AppTheme.spacing.medium)) {
+&nbsp;                SurferGoalCard(
+&nbsp;                    title = goal.title,
+&nbsp;                    emoji = goal.emoji,
+&nbsp;                    hue = goal.hue,
+&nbsp;                    status = goal.status.toUi(),
+&nbsp;                    statusLabel = stringResource(goal.status.labelRes()),
+&nbsp;                    progress = goal.progress,
+&nbsp;                    savedLabel = goal.savedLabel,
+&nbsp;                    targetLabel = goal.targetLabel,
+&nbsp;                    percentLabel = goal.percentLabel,
+&nbsp;                    caption = goal.targetDate?.let {
+&nbsp;                        stringResource(Res.string.goals_card_deadline, formatGoalDate(it))
+&nbsp;                    },
+&nbsp;                    onClick = { onEvent(GoalsEvent.OnGoalClick(goal.id)) },
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun GoalsScreenPreview() {
+&nbsp;    SurferComponentPreview {
+&nbsp;        GoalsContent(
+&nbsp;            goals = listOf(
+&nbsp;                GoalListItem(
+&nbsp;                    id = GoalId(&quot;1&quot;),
+&nbsp;                    title = &quot;Emergency fund&quot;,
+&nbsp;                    emoji = &quot;☂️&quot;,
+&nbsp;                    hue = 210,
+&nbsp;                    status = GoalStatus.ACTIVE,
+&nbsp;                    targetDate = LocalDate(2026, 8, 1),
+&nbsp;                    progress = 0.74f,
+&nbsp;                    percentLabel = &quot;74%&quot;,
+&nbsp;                    savedLabel = &quot;€8,915&quot;,
+&nbsp;                    targetLabel = &quot;€12,000&quot;,
+&nbsp;                ),
+&nbsp;            ),
+&nbsp;            isLoading = false,
+&nbsp;            onEvent = {},
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

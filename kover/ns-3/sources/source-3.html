@@ -1,0 +1,295 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > RemoteGlobalConfigSourceImpl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.appconfig.remote</a>
+</div>
+
+<h1>Coverage Summary for Class: RemoteGlobalConfigSourceImpl (com.georgeci.moneysurfer.appconfig.remote)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">RemoteGlobalConfigSourceImpl</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    92.9%
+  </span>
+  <span class="absValue">
+    (13/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (29/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    99.1%
+  </span>
+  <span class="absValue">
+    (215/217)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">RemoteGlobalConfigSourceImpl$mirrored$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">RemoteGlobalConfigSourceImpl$refresh$1</td>
+    <td class="coverageStat"/>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    92.9%
+  </span>
+  <span class="absValue">
+    (13/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (29/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    99.1%
+  </span>
+  <span class="absValue">
+    (215/217)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.appconfig.remote
+&nbsp;
+&nbsp;import co.touchlab.kermit.Logger
+&nbsp;import com.georgeci.moneysurfer.appconfig.ConfigKey
+&nbsp;import com.georgeci.moneysurfer.appconfig.ConfigRegistry
+&nbsp;import com.georgeci.moneysurfer.appconfig.ConfigSource
+&nbsp;import com.georgeci.moneysurfer.appconfig.LayerValue
+&nbsp;import com.georgeci.moneysurfer.appconfig.RemoteConfigMirror
+&nbsp;import com.georgeci.moneysurfer.appconfig.RemoteGlobalConfigSource
+&nbsp;import com.georgeci.moneysurfer.appconfig.layerValueOf
+&nbsp;import kotlinx.coroutines.CancellationException
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;import kotlinx.coroutines.sync.Mutex
+&nbsp;import org.koin.core.annotation.Single
+&nbsp;import kotlin.concurrent.Volatile
+&nbsp;
+&nbsp;/**
+&nbsp; * The RemoteGlobal layer, backed by `appConfig/flags`.
+&nbsp; *
+&nbsp; * Reads never touch the network: every value is served from [RemoteConfigMirror], which
+&nbsp; * [RemoteFlagDocument] refills on launch and on foreground return. That is what makes a cold start
+&nbsp; * resolve on the first frame and an offline launch resolve the last values the server sent.
+&nbsp; *
+&nbsp; * Only the online host binds this. The offline build keeps `RemoteGlobalConfigSource.Empty` from
+&nbsp; * `app-config/api` and never has `app-config/remote` on its classpath at all.
+&nbsp; */
+<b class="fc">&nbsp;@Single(binds = [RemoteGlobalConfigSource::class])</b>
+&nbsp;class RemoteGlobalConfigSourceImpl(
+<b class="fc">&nbsp;    private val document: RemoteFlagDocument,</b>
+<b class="fc">&nbsp;    private val registry: ConfigRegistry,</b>
+<b class="fc">&nbsp;    private val mirror: RemoteConfigMirror,</b>
+&nbsp;) : RemoteGlobalConfigSource {
+&nbsp;
+<b class="fc">&nbsp;    private val log = Logger.withTag(REMOTE_CONFIG_LOG_TAG)</b>
+&nbsp;
+&nbsp;    /** Held for the duration of one refresh. See [refresh] for why it is *dropped*, not awaited. */
+<b class="fc">&nbsp;    private val fetching = Mutex()</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * `true` once a refresh could not reach the server or could not write what it read.
+&nbsp;     *
+&nbsp;     * Live rather than latched, matching [ConfigSource.isDegraded]: the next clean refresh clears
+&nbsp;     * it. Without this term a layer whose network side is permanently broken — revoked read
+&nbsp;     * permission, wrong project, a rules regression — reports healthy forever, and the debug panel
+&nbsp;     * presents weeks-old mirrored flags as the server&#39;s current answer.
+&nbsp;     */
+&nbsp;    @Volatile
+&nbsp;    private var refreshFailed: Boolean = false
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Names already reported as unservable, so each is logged once per process rather than once per
+&nbsp;     * refresh. Staging a flag for an unreleased version is the normal rollout pattern, and every
+&nbsp;     * install on the current version would otherwise churn the bounded Crashlytics breadcrumb ring
+&nbsp;     * on every foreground return, evicting genuinely diagnostic lines from real crash reports.
+&nbsp;     *
+&nbsp;     * Only ever touched from inside [fetching], so a plain set is enough.
+&nbsp;     */
+<b class="fc">&nbsp;    private val reportedRejections = mutableSetOf&lt;String&gt;()</b>
+&nbsp;
+<b class="fc">&nbsp;    override fun &lt;T : Any&gt; peek(key: ConfigKey&lt;T&gt;): LayerValue&lt;T&gt; = key.layerValueOf(mirror.raw(key.name))</b>
+&nbsp;
+<b class="fc">&nbsp;    override val changes: Flow&lt;Unit&gt; = mirror.changes</b>
+&nbsp;
+<b class="fc">&nbsp;    override suspend fun hydrate() = mirror.hydrate()</b>
+&nbsp;
+<b class="pc">&nbsp;    override val isDegraded: Boolean get() = mirror.isDegraded || refreshFailed</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Drops an overlapping refresh instead of queueing behind it.
+&nbsp;     *
+&nbsp;     * `withLock` would line them up, and the fetch happens *inside* the lock — so on a slow network
+&nbsp;     * a burst of foreground returns (each Android Activity recreation is one: rotation, dark mode,
+&nbsp;     * font size, locale, split-screen) would each wait out the previous timeout and then pay their
+&nbsp;     * own billed document read, long after the event that asked for them. An in-flight refresh is
+&nbsp;     * already delivering current values, so a second one has nothing to add.
+&nbsp;     */
+&nbsp;    override suspend fun refresh() {
+<b class="fc">&nbsp;        if (!fetching.tryLock()) return</b>
+&nbsp;        try {
+<b class="fc">&nbsp;            when (val fetch = document.fetch()) {</b>
+&nbsp;                // Already logged at the fetch site. Keeping the mirror is the point of having one.
+<b class="fc">&nbsp;                RemoteFlagFetch.Unavailable -&gt; refreshFailed = true</b>
+<b class="fc">&nbsp;                is RemoteFlagFetch.Read -&gt; refreshFailed = !mirrored(fetch.values.filterKeys(::isServable))</b>
+&nbsp;            }
+&nbsp;        } finally {
+<b class="fc">&nbsp;            fetching.unlock()</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Writes the mirror, reporting success rather than throwing.
+&nbsp;     *
+&nbsp;     * The write is the one step here that can still fail — a full disk, a read-only store — and
+&nbsp;     * this runs on a fire-and-forget coroutine with nobody to catch it. Swallowing costs one stale
+&nbsp;     * refresh; propagating would take the app down for a flag update. The `false` return is what
+&nbsp;     * keeps that silence honest: it feeds [isDegraded], so the debug panel stops presenting the
+&nbsp;     * previous values as current.
+&nbsp;     */
+&nbsp;    @Suppress(&quot;TooGenericExceptionCaught&quot;) // Any store failure must degrade, not propagate.
+&nbsp;    private suspend fun mirrored(values: Map&lt;String, String&gt;): Boolean = try {
+<b class="fc">&nbsp;        mirror.replaceAll(values)</b>
+<b class="fc">&nbsp;        true</b>
+&nbsp;    } catch (cancelled: CancellationException) {
+&nbsp;        throw cancelled
+&nbsp;    } catch (failure: Throwable) {
+&nbsp;        // Error severity: `CrashReportingLogWriter` turns this into a Crashlytics non-fatal. Unlike
+&nbsp;        // an unreachable server, an unwritable store is never expected, so it is worth a non-fatal.
+<b class="fc">&nbsp;        log.e(failure) { &quot;flag mirror unwritable — resolving from the previous values&quot; }</b>
+<b class="fc">&nbsp;        false</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The `remoteOverridable` opt-in, applied at the write side.
+&nbsp;     *
+&nbsp;     * `LayeredConfig` enforces it centrally too, so this is not what makes the guarantee hold — it is
+&nbsp;     * what keeps a refused name out of the mirror entirely. Without it a stray `host.is_offline` in
+&nbsp;     * the document would sit in local storage being refused on every single read, and would show up
+&nbsp;     * in the debug panel as a value the RemoteGlobal layer holds.
+&nbsp;     */
+&nbsp;    private fun isServable(name: String): Boolean {
+<b class="fc">&nbsp;        val key = registry.find(name)</b>
+<b class="fc">&nbsp;        if (key == null) {</b>
+<b class="fc">&nbsp;            reportOnce(name) { &quot;$name is not a known configuration key — ignoring it&quot; }</b>
+<b class="fc">&nbsp;            return false</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (!key.remoteOverridable) {</b>
+<b class="fc">&nbsp;            reportOnce(name) { &quot;$name is not remoteOverridable — ignoring it&quot; }</b>
+<b class="fc">&nbsp;            return false</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun reportOnce(name: String, message: () -&gt; String) {
+<b class="fc">&nbsp;        if (reportedRejections.add(name)) log.w { message() }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

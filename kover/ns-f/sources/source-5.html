@@ -1,0 +1,203 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > ConfigEntryMigrationKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.db.migration</a>
+</div>
+
+<h1>Coverage Summary for Class: ConfigEntryMigrationKt (com.georgeci.moneysurfer.data.db.migration)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">ConfigEntryMigrationKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ConfigEntryMigrationKt$MIGRATION_33_34$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (13/13)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.db.migration
+&nbsp;
+&nbsp;import androidx.room.migration.Migration
+&nbsp;import androidx.sqlite.SQLiteConnection
+&nbsp;import androidx.sqlite.execSQL
+&nbsp;
+&nbsp;/**
+&nbsp; * v33 → v34: add `config_entry`, the account-scoped home of every `sync = true` setting.
+&nbsp; *
+&nbsp; * Pure addition. Nothing is backfilled from the DataStore values the settings live in today: the
+&nbsp; * app is not released, so losing current dev/test settings is the cheaper side of the trade — a
+&nbsp; * decision ADR-004 marks as expiring at the first production release.
+&nbsp; *
+&nbsp; * The migration is not optional busywork. On debuggable hosts `getRoomDatabase` still ends in
+&nbsp; * `fallbackToDestructiveMigration(dropAllTables = true)`, so a missing 33 → 34 path does not fail
+&nbsp; * loudly there — it silently drops every table on the first launch after the upgrade. Release
+&nbsp; * builds pass `allowDestructiveMigration = false` and crash on open instead; either way a hole in
+&nbsp; * the chain costs the local database. See `docs/architecture/persistence.md` → &quot;Room schema
+&nbsp; * versioning&quot;.
+&nbsp; *
+&nbsp; * The DDL is the one Room generates for `ConfigEntryEntity`; keep the two in step or Room&#39;s schema
+&nbsp; * validation fails at open time.
+&nbsp; */
+<b class="fc">&nbsp;val MIGRATION_33_34: Migration = object : Migration(33, 34) {</b>
+&nbsp;    override fun migrate(connection: SQLiteConnection) {
+<b class="fc">&nbsp;        connection.execSQL(</b>
+&nbsp;            &quot;&quot;&quot;
+&nbsp;            CREATE TABLE IF NOT EXISTS `config_entry` (
+&nbsp;                `key` TEXT NOT NULL,
+&nbsp;                `value` TEXT NOT NULL,
+&nbsp;                `updatedAt` INTEGER NOT NULL,
+&nbsp;                `lastPushedAt` INTEGER,
+&nbsp;                PRIMARY KEY(`key`)
+&nbsp;            )
+<b class="fc">&nbsp;            &quot;&quot;&quot;.trimIndent(),</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

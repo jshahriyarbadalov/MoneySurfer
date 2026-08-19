@@ -1,0 +1,193 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > InsightsPreviewDataKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.insights</a>
+</div>
+
+<h1>Coverage Summary for Class: InsightsPreviewDataKt (com.georgeci.moneysurfer.feature.insights)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">InsightsPreviewDataKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/213)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.insights
+&nbsp;
+&nbsp;import com.georgeci.moneysurfer.domain.dashboard.DashboardPeriod
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCategoryPalette
+&nbsp;
+&nbsp;/*
+&nbsp; * Sample state for the screen&#39;s `@Preview`s only — never referenced from a screen at runtime. Kept
+&nbsp; * out of the screen file so the previews read as call sites rather than as data.
+&nbsp; */
+&nbsp;
+<b class="nc">&nbsp;private val Hues = SurferCategoryPalette.hues</b>
+&nbsp;
+&nbsp;/** A month with spend in it, a full trend behind it and merchants named. */
+<b class="nc">&nbsp;internal fun previewInsightsContent(): InsightsState.Content = InsightsState.Content(</b>
+<b class="nc">&nbsp;    mode = DashboardPeriod.Month,</b>
+<b class="nc">&nbsp;    period = InsightsPeriodUi.Month(monthNumber = 7, year = PREVIEW_YEAR),</b>
+<b class="nc">&nbsp;    canGoToNextPeriod = false,</b>
+<b class="nc">&nbsp;    baseCurrency = &quot;EUR&quot;,</b>
+<b class="nc">&nbsp;    totalFormatted = &quot;€1,842.50&quot;,</b>
+<b class="nc">&nbsp;    categories = listOf(</b>
+<b class="nc">&nbsp;        previewCategory(&quot;c-rent&quot;, &quot;Rent&quot;, Hues[2], &quot;€850.00&quot;, share = 0.46f),</b>
+<b class="nc">&nbsp;        previewCategory(&quot;c-food&quot;, &quot;Groceries&quot;, Hues[0], &quot;€412.30&quot;, share = 0.22f),</b>
+<b class="nc">&nbsp;        previewCategory(&quot;c-dine&quot;, &quot;Dining&quot;, Hues[1], &quot;€228.90&quot;, share = 0.12f),</b>
+<b class="nc">&nbsp;        previewCategory(&quot;c-bus&quot;, &quot;Transport&quot;, Hues.last(), &quot;€151.30&quot;, share = 0.08f),</b>
+<b class="nc">&nbsp;        previewCategory(&quot;uncategorized&quot;, null, null, &quot;€200.00&quot;, share = 0.11f),</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    months = listOf(</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 2, income = 320_000, expense = 285_000),</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 3, income = 320_000, expense = 410_000),</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 4, income = 340_000, expense = 260_000),</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 5, income = 340_000, expense = 275_000),</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 6, income = 0, expense = 190_000),</b>
+<b class="nc">&nbsp;        previewMonth(monthNumber = 7, income = 340_000, expense = 184_250),</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    merchants = listOf(</b>
+<b class="nc">&nbsp;        InsightsMerchantUi(merchant = &quot;Landlord&quot;, spentFormatted = &quot;€850.00&quot;, transactionCount = 1),</b>
+<b class="nc">&nbsp;        InsightsMerchantUi(merchant = &quot;Albert Heijn&quot;, spentFormatted = &quot;€312.10&quot;, transactionCount = 14),</b>
+<b class="nc">&nbsp;        InsightsMerchantUi(merchant = &quot;NS&quot;, spentFormatted = &quot;€96.40&quot;, transactionCount = 8),</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    hiddenCurrencies = emptyList(),</b>
+<b class="nc">&nbsp;    hiddenByBaseCurrency = false,</b>
+&nbsp;)
+&nbsp;
+&nbsp;/** The mixed-currency workspace: every expense filtered out, and the screen has to say so. */
+<b class="nc">&nbsp;internal fun previewCurrencyFilteredContent(): InsightsState.Content = previewInsightsContent().copy(</b>
+<b class="nc">&nbsp;    totalFormatted = &quot;€0.00&quot;,</b>
+<b class="nc">&nbsp;    categories = emptyList(),</b>
+<b class="nc">&nbsp;    merchants = emptyList(),</b>
+<b class="nc">&nbsp;    hiddenCurrencies = listOf(&quot;USD&quot;, &quot;GBP&quot;),</b>
+<b class="nc">&nbsp;    hiddenByBaseCurrency = true,</b>
+&nbsp;)
+&nbsp;
+&nbsp;private fun previewCategory(
+&nbsp;    id: String,
+&nbsp;    name: String?,
+&nbsp;    hue: Int?,
+&nbsp;    spent: String,
+&nbsp;    share: Float,
+<b class="nc">&nbsp;) = InsightsCategoryUi(id = id, name = name, hue = hue, spentFormatted = spent, share = share)</b>
+&nbsp;
+&nbsp;/** Minor units in, formatted strings derived — the previews only vary the two figures. */
+<b class="nc">&nbsp;private fun previewMonth(monthNumber: Int, income: Long, expense: Long) = InsightsMonthUi(</b>
+<b class="nc">&nbsp;    monthNumber = monthNumber,</b>
+<b class="nc">&nbsp;    year = PREVIEW_YEAR,</b>
+<b class="nc">&nbsp;    income = income,</b>
+<b class="nc">&nbsp;    expense = expense,</b>
+<b class="nc">&nbsp;    incomeFormatted = &quot;€${income / MINOR_PER_MAJOR}&quot;,</b>
+<b class="nc">&nbsp;    expenseFormatted = &quot;€${expense / MINOR_PER_MAJOR}&quot;,</b>
+&nbsp;)
+&nbsp;
+&nbsp;private const val PREVIEW_YEAR = 2026
+&nbsp;private const val MINOR_PER_MAJOR = 100
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

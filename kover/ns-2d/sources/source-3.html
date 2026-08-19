@@ -1,0 +1,737 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > AccountCreationScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.feature.account.creation</a>
+</div>
+
+<h1>Coverage Summary for Class: AccountCreationScreenKt (com.georgeci.moneysurfer.feature.account.creation)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">AccountCreationScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    56.9%
+  </span>
+  <span class="absValue">
+    (29/51)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    34.3%
+  </span>
+  <span class="absValue">
+    (59/172)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    74.1%
+  </span>
+  <span class="absValue">
+    (197/266)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65.4%
+  </span>
+  <span class="absValue">
+    (2456/3758)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">AccountCreationScreenKt$AccountCreationContent$2$1$4$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">AccountCreationScreenKt$WhenMappings</td>
+    <td class="coverageStat"/>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    55.8%
+  </span>
+  <span class="absValue">
+    (29/52)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    34.3%
+  </span>
+  <span class="absValue">
+    (59/172)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    73.8%
+  </span>
+  <span class="absValue">
+    (197/267)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65.2%
+  </span>
+  <span class="absValue">
+    (2456/3767)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.feature.account.creation
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.ExperimentalLayoutApi
+&nbsp;import androidx.compose.foundation.layout.FlowRow
+&nbsp;import androidx.compose.foundation.layout.Row
+&nbsp;import androidx.compose.foundation.layout.Spacer
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.height
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.layout.size
+&nbsp;import androidx.compose.foundation.layout.width
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.text.KeyboardOptions
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material3.AlertDialog
+&nbsp;import androidx.compose.material3.Icon
+&nbsp;import androidx.compose.material3.OutlinedTextField
+&nbsp;import androidx.compose.material3.Scaffold
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.material3.TextButton
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.runtime.mutableStateOf
+&nbsp;import androidx.compose.runtime.remember
+&nbsp;import androidx.compose.runtime.saveable.rememberSaveable
+&nbsp;import androidx.compose.runtime.setValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.testTag
+&nbsp;import androidx.compose.ui.text.font.FontFamily
+&nbsp;import androidx.compose.ui.text.input.KeyboardType
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.georgeci.moneysurfer.domain.model.AccountExtraDetailKey
+&nbsp;import com.georgeci.moneysurfer.domain.model.AccountExtraDetails
+&nbsp;import com.georgeci.moneysurfer.domain.model.Currency
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.AccountType
+&nbsp;import com.georgeci.moneysurfer.domain.primitives.CurrencyCode
+&nbsp;import com.georgeci.moneysurfer.feature.account.extraDetailLabel
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.Res
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_add_another_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_balance_error_negative
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_balance_helper
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_balance_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_cancel
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_currency_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_currency_search_placeholder
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_custom_field_add
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_custom_field_dialog_title
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_custom_field_name_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_extra_details_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_extra_details_optional
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_field_custom
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_first_run_subtitle
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_first_run_title
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_name_error_required
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_name_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_remove
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_remove_content_description
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_save
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_title
+&nbsp;import com.georgeci.moneysurfer.feature.account.generated.resources.account_creation_type_label
+&nbsp;import com.georgeci.moneysurfer.feature.account.isMonospaceExtraDetail
+&nbsp;import com.georgeci.moneysurfer.feature.account.labelRes
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCurrencyBottomSheet
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCurrencyOption
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferCurrencyPickerField
+&nbsp;import com.georgeci.moneysurfer.uikit.components.SurferTextField
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferFormSection
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferOutlinedChip
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferSegmentedControl
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbar
+&nbsp;import com.georgeci.moneysurfer.uikit.components.base.SurferToolbarButtonAction
+&nbsp;import com.georgeci.moneysurfer.uikit.icons.SurferIcons
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferContentContainer
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferSafeInsets
+&nbsp;import com.georgeci.moneysurfer.uikit.modifier.surferTestTagAsId
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;import com.georgeci.moneysurfer.utils.HandleSideEffect
+&nbsp;import org.jetbrains.compose.resources.StringResource
+&nbsp;import org.jetbrains.compose.resources.stringResource
+&nbsp;import org.koin.compose.viewmodel.koinViewModel
+&nbsp;
+&nbsp;/** Stable selectors for the account creation screen — see docs/testing/testing-strategy.md. */
+&nbsp;object AccountCreationTestTags {
+&nbsp;    const val Root = &quot;accountCreation:root&quot;
+&nbsp;    const val Name = &quot;accountCreation:name&quot;
+&nbsp;    const val OpeningBalance = &quot;accountCreation:openingBalance&quot;
+&nbsp;    const val Iban = &quot;accountCreation:iban&quot;
+&nbsp;    const val Save = &quot;accountCreation:save&quot;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Chip that *adds* an extra-detail field, suffixed with the lowercased
+&nbsp;     * [AccountExtraDetailKey]. Distinct from the field it creates ([Iban]): both carry the same
+&nbsp;     * label, so a text selector cannot tell &quot;add IBAN&quot; from &quot;type into IBAN&quot;.
+&nbsp;     */
+&nbsp;    const val AddExtraDetailPrefix = &quot;accountCreation:addExtra:&quot;
+&nbsp;
+&nbsp;    /** Account-type option, suffixed with the lowercased [AccountType]. */
+&nbsp;    const val TypePrefix = &quot;accountCreation:type:&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+<b class="nc">&nbsp;fun AccountCreationScreen(</b>
+&nbsp;    onNavigateBack: () -&gt; Unit,
+<b class="nc">&nbsp;    onNavigateToDashboard: () -&gt; Unit = {},</b>
+<b class="nc">&nbsp;    accountId: com.georgeci.moneysurfer.domain.primitives.AccountId? = null,</b>
+<b class="nc">&nbsp;    firstRun: Boolean = false,</b>
+<b class="nc">&nbsp;    initialType: AccountType = AccountType.SAVINGS,</b>
+<b class="nc">&nbsp;    viewModel: AccountCreationViewModel = koinViewModel(</b>
+<b class="nc">&nbsp;        key = accountId?.value.orEmpty(),</b>
+<b class="nc">&nbsp;    ) { org.koin.core.parameter.parametersOf(accountId, firstRun, initialType) },</b>
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val state by viewModel.collectAsStateWithLifecycle()</b>
+&nbsp;
+<b class="nc">&nbsp;    viewModel.HandleSideEffect { effect -&gt;</b>
+<b class="nc">&nbsp;        when (effect) {</b>
+<b class="nc">&nbsp;            AccountCreationEffect.NavigateBack -&gt; onNavigateBack()</b>
+<b class="nc">&nbsp;            AccountCreationEffect.NavigateToDashboard -&gt; onNavigateToDashboard()</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    when (val current = state) {</b>
+<b class="nc">&nbsp;        is AccountCreationState.Loading -&gt; AccountCreationLoading(</b>
+<b class="nc">&nbsp;            firstRun = firstRun,</b>
+<b class="nc">&nbsp;            onEvent = viewModel::onEvent,</b>
+&nbsp;        )
+<b class="nc">&nbsp;        is AccountCreationState.Content -&gt; AccountCreationContent(</b>
+<b class="nc">&nbsp;            state = current,</b>
+<b class="nc">&nbsp;            firstRun = firstRun,</b>
+<b class="nc">&nbsp;            onEvent = viewModel::onEvent,</b>
+&nbsp;        )
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun AccountCreationLoading(
+&nbsp;    firstRun: Boolean,
+&nbsp;    onEvent: (AccountCreationEvent) -&gt; Unit,
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    Scaffold(</b>
+<b class="nc">&nbsp;        modifier = Modifier.surferSafeInsets(),</b>
+<b class="nc">&nbsp;        containerColor = AppTheme.materialColors.surface,</b>
+<b class="nc">&nbsp;        topBar = {</b>
+<b class="nc">&nbsp;            SurferToolbar(</b>
+<b class="nc">&nbsp;                title = stringResource(accountCreationTitle(firstRun)),</b>
+&nbsp;                // No way back out of the first-launch step — there is nowhere to go yet.
+<b class="nc">&nbsp;                onBack = if (firstRun) null else ({ onEvent(AccountCreationEvent.OnBackClick) }),</b>
+&nbsp;            )
+&nbsp;        },
+&nbsp;    ) { padding -&gt;
+&nbsp;        androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize().padding(padding))
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;/**
+&nbsp; * The form, drawn from a state it is handed rather than one it resolves.
+&nbsp; *
+&nbsp; * `internal` for the Roborazzi captures in `androidHostTest`, which mount it with a state of their
+&nbsp; * own — see docs/testing/screenshot-tests.md.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;internal fun AccountCreationContent(
+&nbsp;    state: AccountCreationState.Content,
+&nbsp;    firstRun: Boolean,
+&nbsp;    onEvent: (AccountCreationEvent) -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="fc">&nbsp;    Scaffold(</b>
+<b class="fc">&nbsp;        modifier = Modifier</b>
+<b class="fc">&nbsp;            .surferSafeInsets()</b>
+<b class="fc">&nbsp;            .testTag(AccountCreationTestTags.Root)</b>
+<b class="fc">&nbsp;            .surferTestTagAsId(),</b>
+<b class="fc">&nbsp;        containerColor = AppTheme.materialColors.surface,</b>
+<b class="fc">&nbsp;        topBar = {</b>
+<b class="fc">&nbsp;            SurferToolbar(</b>
+<b class="fc">&nbsp;                title = stringResource(accountCreationTitle(firstRun)),</b>
+<b class="fc">&nbsp;                onBack = if (firstRun) null else ({ onEvent(AccountCreationEvent.OnBackClick) }),</b>
+<b class="fc">&nbsp;                actions = {</b>
+<b class="fc">&nbsp;                    SurferToolbarButtonAction(</b>
+<b class="fc">&nbsp;                        icon = SurferIcons.Check,</b>
+<b class="fc">&nbsp;                        text = stringResource(Res.string.account_creation_save),</b>
+<b class="fc">&nbsp;                        onClick = { onEvent(AccountCreationEvent.OnSaveClick) },</b>
+<b class="fc">&nbsp;                        enabled = state.canSave,</b>
+<b class="fc">&nbsp;                        modifier = Modifier.testTag(AccountCreationTestTags.Save),</b>
+&nbsp;                    )
+&nbsp;                },
+&nbsp;            )
+&nbsp;        },
+<b class="fc">&nbsp;    ) { padding -&gt;</b>
+<b class="fc">&nbsp;        Column(</b>
+<b class="fc">&nbsp;            modifier = Modifier</b>
+<b class="fc">&nbsp;                .fillMaxSize()</b>
+<b class="fc">&nbsp;                .surferContentContainer()</b>
+<b class="fc">&nbsp;                .padding(top = padding.calculateTopPadding())</b>
+<b class="fc">&nbsp;                .verticalScroll(rememberScrollState())</b>
+<b class="fc">&nbsp;                .padding(horizontal = AppTheme.spacing.large)</b>
+<b class="fc">&nbsp;                .padding(top = AppTheme.spacing.small),</b>
+<b class="fc">&nbsp;            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.large),</b>
+&nbsp;        ) {
+<b class="fc">&nbsp;            if (firstRun) {</b>
+<b class="fc">&nbsp;                Text(</b>
+<b class="fc">&nbsp;                    text = stringResource(Res.string.account_creation_first_run_subtitle),</b>
+<b class="fc">&nbsp;                    style = AppTheme.typography.bodyMedium,</b>
+<b class="fc">&nbsp;                    color = AppTheme.materialColors.onSurfaceVariant,</b>
+&nbsp;                )
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+<b class="fc">&nbsp;            TypePicker(</b>
+<b class="fc">&nbsp;                selected = state.type,</b>
+<b class="fc">&nbsp;                onSelect = { onEvent(AccountCreationEvent.OnTypeChanged(it)) },</b>
+&nbsp;            )
+&nbsp;
+<b class="fc">&nbsp;            SurferTextField(</b>
+<b class="fc">&nbsp;                value = state.name,</b>
+<b class="fc">&nbsp;                onValueChange = { onEvent(AccountCreationEvent.OnNameChanged(it)) },</b>
+<b class="fc">&nbsp;                label = stringResource(Res.string.account_creation_name_label),</b>
+<b class="fc">&nbsp;                errorText = stringResource(Res.string.account_creation_name_error_required)</b>
+<b class="fc">&nbsp;                    .takeIf { state.nameMissing },</b>
+<b class="fc">&nbsp;                fieldTestTag = AccountCreationTestTags.Name,</b>
+&nbsp;            )
+&nbsp;
+<b class="fc">&nbsp;            if (!state.isEditMode) {</b>
+<b class="pc">&nbsp;                if (state.currencies.isNotEmpty()) {</b>
+<b class="fc">&nbsp;                    CurrencyPicker(</b>
+<b class="fc">&nbsp;                        currencies = state.currencies,</b>
+<b class="fc">&nbsp;                        selected = state.currency,</b>
+<b class="pc">&nbsp;                        onSelect = { onEvent(AccountCreationEvent.OnCurrencyChanged(it)) },</b>
+&nbsp;                    )
+<b class="nc">&nbsp;                }</b>
+&nbsp;
+<b class="fc">&nbsp;                val balanceError = state.balanceError</b>
+<b class="fc">&nbsp;                SurferTextField(</b>
+<b class="fc">&nbsp;                    value = state.balance,</b>
+<b class="fc">&nbsp;                    onValueChange = { onEvent(AccountCreationEvent.OnBalanceChanged(it)) },</b>
+<b class="fc">&nbsp;                    label = stringResource(Res.string.account_creation_balance_label),</b>
+<b class="fc">&nbsp;                    errorText = balanceError?.let { stringResource(it.messageRes()) },</b>
+<b class="fc">&nbsp;                    helperText = stringResource(Res.string.account_creation_balance_helper),</b>
+<b class="fc">&nbsp;                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),</b>
+<b class="fc">&nbsp;                    prefix = { Text(state.currencySymbol) },</b>
+<b class="fc">&nbsp;                    fieldTestTag = AccountCreationTestTags.OpeningBalance,</b>
+&nbsp;                )
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+<b class="pc">&nbsp;            if (state.extraDetailsEnabled) {</b>
+<b class="fc">&nbsp;                ExtraDetailsSection(</b>
+<b class="fc">&nbsp;                    addedFields = state.extraFields,</b>
+<b class="fc">&nbsp;                    availableKeys = state.availableExtraFieldKeys,</b>
+<b class="fc">&nbsp;                    canAddField = state.canAddExtraField,</b>
+<b class="fc">&nbsp;                    onValueChanged = { key, value -&gt;</b>
+<b class="nc">&nbsp;                        onEvent(AccountCreationEvent.OnExtraFieldValueChanged(key, value))</b>
+&nbsp;                    },
+<b class="fc">&nbsp;                    onAdd = { onEvent(AccountCreationEvent.OnAddExtraField(it)) },</b>
+<b class="fc">&nbsp;                    onAddCustom = { onEvent(AccountCreationEvent.OnAddCustomExtraField(it)) },</b>
+<b class="fc">&nbsp;                    onRemove = { onEvent(AccountCreationEvent.OnRemoveExtraField(it)) },</b>
+&nbsp;                )
+<b class="nc">&nbsp;            }</b>
+&nbsp;
+<b class="fc">&nbsp;            Spacer(Modifier.height(padding.calculateBottomPadding() + AppTheme.spacing.large))</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun TypePicker(
+&nbsp;    selected: AccountType,
+&nbsp;    onSelect: (AccountType) -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="fc">&nbsp;    SurferFormSection(label = stringResource(Res.string.account_creation_type_label)) {</b>
+<b class="fc">&nbsp;        SurferSegmentedControl(</b>
+<b class="fc">&nbsp;            options = listOf(AccountType.CASH, AccountType.BANK, AccountType.CARD, AccountType.SAVINGS),</b>
+<b class="fc">&nbsp;            selected = selected,</b>
+<b class="fc">&nbsp;            label = { type -&gt; stringResource(type.labelRes()) },</b>
+<b class="fc">&nbsp;            onSelect = onSelect,</b>
+<b class="fc">&nbsp;            optionTestTag = { type -&gt; AccountCreationTestTags.TypePrefix + type.name.lowercase() },</b>
+&nbsp;        )
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;/**
+&nbsp; * A field that opens the currency bottom sheet. The supported list is already eight entries and
+&nbsp; * still growing, which a segmented control cannot hold on a phone (see issue #277).
+&nbsp; */
+&nbsp;@Composable
+&nbsp;private fun CurrencyPicker(
+&nbsp;    currencies: List&lt;Currency&gt;,
+&nbsp;    selected: CurrencyCode,
+&nbsp;    onSelect: (CurrencyCode) -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="pc">&nbsp;    val resolved = currencies.firstOrNull { it.code == selected } ?: currencies.first()</b>
+<b class="fc">&nbsp;    var sheetOpen by rememberSaveable { mutableStateOf(false) }</b>
+&nbsp;
+<b class="fc">&nbsp;    SurferFormSection(label = stringResource(Res.string.account_creation_currency_label)) {</b>
+<b class="fc">&nbsp;        SurferCurrencyPickerField(</b>
+<b class="fc">&nbsp;            symbol = resolved.symbol,</b>
+<b class="fc">&nbsp;            code = resolved.code.value,</b>
+<b class="fc">&nbsp;            name = resolved.displayName,</b>
+<b class="fc">&nbsp;            onClick = { sheetOpen = true },</b>
+<b class="fc">&nbsp;            expanded = sheetOpen,</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+<b class="pc">&nbsp;    if (sheetOpen) {</b>
+<b class="nc">&nbsp;        SurferCurrencyBottomSheet(</b>
+<b class="nc">&nbsp;            title = stringResource(Res.string.account_creation_currency_label),</b>
+<b class="nc">&nbsp;            searchPlaceholder = stringResource(Res.string.account_creation_currency_search_placeholder),</b>
+<b class="nc">&nbsp;            currencies = currencies.map {</b>
+<b class="nc">&nbsp;                SurferCurrencyOption(code = it.code.value, symbol = it.symbol, name = it.displayName)</b>
+&nbsp;            },
+<b class="nc">&nbsp;            selectedCode = resolved.code.value,</b>
+<b class="nc">&nbsp;            onSelect = {</b>
+<b class="nc">&nbsp;                onSelect(CurrencyCode(it.code))</b>
+<b class="nc">&nbsp;                sheetOpen = false</b>
+&nbsp;            },
+<b class="nc">&nbsp;            onDismiss = { sheetOpen = false },</b>
+&nbsp;        )
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;@OptIn(ExperimentalLayoutApi::class)
+&nbsp;@Composable
+&nbsp;private fun ExtraDetailsSection(
+&nbsp;    addedFields: List&lt;AccountExtraField&gt;,
+&nbsp;    availableKeys: List&lt;AccountExtraDetailKey&gt;,
+&nbsp;    canAddField: Boolean,
+&nbsp;    onValueChanged: (String, String) -&gt; Unit,
+&nbsp;    onAdd: (AccountExtraDetailKey) -&gt; Unit,
+&nbsp;    onAddCustom: (String) -&gt; Unit,
+&nbsp;    onRemove: (String) -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="fc">&nbsp;    var namingCustomField by remember { mutableStateOf(false) }</b>
+&nbsp;
+<b class="pc">&nbsp;    if (namingCustomField) {</b>
+<b class="nc">&nbsp;        CustomFieldNameDialog(</b>
+<b class="nc">&nbsp;            onDismiss = { namingCustomField = false },</b>
+<b class="nc">&nbsp;            onConfirm = { name -&gt;</b>
+<b class="nc">&nbsp;                namingCustomField = false</b>
+<b class="nc">&nbsp;                onAddCustom(name)</b>
+&nbsp;            },
+&nbsp;        )
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    Column {</b>
+<b class="fc">&nbsp;        Row(</b>
+<b class="fc">&nbsp;            modifier = Modifier.fillMaxWidth().padding(bottom = AppTheme.spacing.medium),</b>
+<b class="fc">&nbsp;            verticalAlignment = Alignment.CenterVertically,</b>
+&nbsp;        ) {
+<b class="fc">&nbsp;            Text(</b>
+<b class="fc">&nbsp;                text = stringResource(Res.string.account_creation_extra_details_label),</b>
+<b class="fc">&nbsp;                style = AppTheme.typography.labelLarge,</b>
+<b class="fc">&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,</b>
+<b class="fc">&nbsp;                modifier = Modifier.weight(1f),</b>
+&nbsp;            )
+<b class="fc">&nbsp;            Text(</b>
+<b class="fc">&nbsp;                text = stringResource(Res.string.account_creation_extra_details_optional),</b>
+<b class="fc">&nbsp;                style = AppTheme.typography.labelSmall,</b>
+<b class="fc">&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,</b>
+&nbsp;            )
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+<b class="fc">&nbsp;        Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.default)) {</b>
+<b class="fc">&nbsp;            addedFields.forEach { field -&gt;</b>
+<b class="fc">&nbsp;                ExtraFieldItem(</b>
+<b class="fc">&nbsp;                    field = field,</b>
+<b class="fc">&nbsp;                    onValueChanged = { onValueChanged(field.key, it) },</b>
+<b class="pc">&nbsp;                    onRemove = { onRemove(field.key) },</b>
+&nbsp;                )
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+<b class="pc">&nbsp;        if (canAddField) {</b>
+<b class="fc">&nbsp;            Spacer(Modifier.height(14.dp))</b>
+<b class="fc">&nbsp;            Text(</b>
+<b class="fc">&nbsp;                text = stringResource(Res.string.account_creation_add_another_label),</b>
+<b class="fc">&nbsp;                style = AppTheme.typography.labelMedium,</b>
+<b class="fc">&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,</b>
+<b class="fc">&nbsp;                modifier = Modifier.padding(bottom = AppTheme.spacing.small),</b>
+&nbsp;            )
+<b class="fc">&nbsp;            FlowRow(</b>
+<b class="fc">&nbsp;                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),</b>
+<b class="fc">&nbsp;                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),</b>
+<b class="fc">&nbsp;            ) {</b>
+<b class="fc">&nbsp;                availableKeys.forEach { key -&gt;</b>
+<b class="fc">&nbsp;                    SurferOutlinedChip(</b>
+<b class="fc">&nbsp;                        label = stringResource(key.labelRes()),</b>
+<b class="fc">&nbsp;                        icon = SurferIcons.Add,</b>
+<b class="fc">&nbsp;                        onClick = { onAdd(key) },</b>
+<b class="fc">&nbsp;                        modifier = Modifier.testTag(</b>
+<b class="fc">&nbsp;                            AccountCreationTestTags.AddExtraDetailPrefix + key.name.lowercase(),</b>
+&nbsp;                        ),
+&nbsp;                    )
+<b class="fc">&nbsp;                }</b>
+<b class="fc">&nbsp;                SurferOutlinedChip(</b>
+<b class="fc">&nbsp;                    label = stringResource(Res.string.account_creation_field_custom),</b>
+<b class="fc">&nbsp;                    icon = SurferIcons.Add,</b>
+<b class="fc">&nbsp;                    onClick = { namingCustomField = true },</b>
+&nbsp;                )
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;/**
+&nbsp; * Names a &quot;Custom field…&quot; before it is added. Confirming with a blank name is blocked here; a
+&nbsp; * name that duplicates a field already on the form is dropped by the ViewModel, which is the only
+&nbsp; * place that knows the current rows.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;private fun CustomFieldNameDialog(
+&nbsp;    onDismiss: () -&gt; Unit,
+&nbsp;    onConfirm: (String) -&gt; Unit,
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    var name by remember { mutableStateOf(&quot;&quot;) }</b>
+<b class="nc">&nbsp;    AlertDialog(</b>
+<b class="nc">&nbsp;        onDismissRequest = onDismiss,</b>
+&nbsp;        title = { Text(stringResource(Res.string.account_creation_custom_field_dialog_title)) },
+<b class="nc">&nbsp;        text = {</b>
+<b class="nc">&nbsp;            OutlinedTextField(</b>
+<b class="nc">&nbsp;                value = name,</b>
+<b class="nc">&nbsp;                onValueChange = { if (it.length &lt;= AccountExtraDetails.MAX_KEY_LENGTH) name = it },</b>
+&nbsp;                label = { Text(stringResource(Res.string.account_creation_custom_field_name_label)) },
+<b class="nc">&nbsp;                singleLine = true,</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth(),</b>
+&nbsp;            )
+&nbsp;        },
+<b class="nc">&nbsp;        confirmButton = {</b>
+<b class="nc">&nbsp;            TextButton(</b>
+<b class="nc">&nbsp;                onClick = { onConfirm(name) },</b>
+<b class="nc">&nbsp;                enabled = name.isNotBlank(),</b>
+&nbsp;            ) {
+&nbsp;                Text(stringResource(Res.string.account_creation_custom_field_add))
+&nbsp;            }
+&nbsp;        },
+<b class="nc">&nbsp;        dismissButton = {</b>
+<b class="nc">&nbsp;            TextButton(onClick = onDismiss) {</b>
+&nbsp;                Text(stringResource(Res.string.account_creation_cancel))
+&nbsp;            }
+&nbsp;        },
+<b class="nc">&nbsp;        containerColor = AppTheme.materialColors.surface,</b>
+&nbsp;    )
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun ExtraFieldItem(
+&nbsp;    field: AccountExtraField,
+&nbsp;    onValueChanged: (String) -&gt; Unit,
+&nbsp;    onRemove: () -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="fc">&nbsp;    val label = extraDetailLabel(field.key)</b>
+&nbsp;    // Only the well-known IBAN row gets a stable selector: every other row is either a different
+&nbsp;    // well-known key or a user-named custom field, neither of which the E2E flows target.
+<b class="fc">&nbsp;    val fieldTag = if (field.wellKnownKey == AccountExtraDetailKey.IBAN) {</b>
+<b class="fc">&nbsp;        AccountCreationTestTags.Iban</b>
+&nbsp;    } else {
+<b class="fc">&nbsp;        null</b>
+&nbsp;    }
+<b class="fc">&nbsp;    Column {</b>
+<b class="fc">&nbsp;        Row(</b>
+<b class="fc">&nbsp;            modifier = Modifier</b>
+<b class="fc">&nbsp;                .fillMaxWidth()</b>
+<b class="fc">&nbsp;                .padding(bottom = 4.dp),</b>
+<b class="fc">&nbsp;            horizontalArrangement = Arrangement.End,</b>
+&nbsp;        ) {
+<b class="fc">&nbsp;            TextButton(</b>
+<b class="fc">&nbsp;                onClick = onRemove,</b>
+<b class="fc">&nbsp;                contentPadding = androidx.compose.foundation.layout.PaddingValues(</b>
+<b class="fc">&nbsp;                    horizontal = AppTheme.spacing.small,</b>
+<b class="fc">&nbsp;                    vertical = 0.dp,</b>
+&nbsp;                ),
+<b class="fc">&nbsp;            ) {</b>
+<b class="fc">&nbsp;                Icon(</b>
+<b class="fc">&nbsp;                    imageVector = SurferIcons.Close,</b>
+<b class="fc">&nbsp;                    contentDescription = stringResource(</b>
+<b class="fc">&nbsp;                        Res.string.account_creation_remove_content_description,</b>
+<b class="fc">&nbsp;                        label,</b>
+&nbsp;                    ),
+<b class="fc">&nbsp;                    tint = AppTheme.materialColors.primary,</b>
+<b class="fc">&nbsp;                    modifier = Modifier.size(14.dp),</b>
+&nbsp;                )
+<b class="fc">&nbsp;                Spacer(Modifier.width(4.dp))</b>
+<b class="fc">&nbsp;                Text(</b>
+<b class="fc">&nbsp;                    text = stringResource(Res.string.account_creation_remove),</b>
+<b class="fc">&nbsp;                    style = AppTheme.typography.labelMedium,</b>
+<b class="fc">&nbsp;                    color = AppTheme.materialColors.primary,</b>
+&nbsp;                )
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;        OutlinedTextField(</b>
+<b class="fc">&nbsp;            value = field.value,</b>
+<b class="fc">&nbsp;            onValueChange = onValueChanged,</b>
+<b class="fc">&nbsp;            label = { Text(label) },</b>
+<b class="fc">&nbsp;            modifier = Modifier</b>
+<b class="fc">&nbsp;                .fillMaxWidth()</b>
+<b class="pc">&nbsp;                .then(fieldTag?.let { Modifier.testTag(it) } ?: Modifier),</b>
+<b class="fc">&nbsp;            singleLine = !field.isMultiline,</b>
+<b class="fc">&nbsp;            minLines = if (field.isMultiline) 3 else 1,</b>
+<b class="fc">&nbsp;            maxLines = if (field.isMultiline) 5 else 1,</b>
+<b class="fc">&nbsp;            textStyle = if (isMonospaceExtraDetail(field.key)) {</b>
+<b class="fc">&nbsp;                AppTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)</b>
+<b class="fc">&nbsp;            } else {</b>
+<b class="fc">&nbsp;                AppTheme.typography.bodyLarge</b>
+&nbsp;            },
+&nbsp;        )
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;}</b>
+&nbsp;
+&nbsp;private val AccountExtraField.isMultiline: Boolean
+<b class="fc">&nbsp;    get() = wellKnownKey == AccountExtraDetailKey.DESCRIPTION</b>
+&nbsp;
+<b class="fc">&nbsp;private fun InitialBalanceError.messageRes(): StringResource = when (this) {</b>
+<b class="fc">&nbsp;    InitialBalanceError.NEGATIVE_NOT_ALLOWED -&gt; Res.string.account_creation_balance_error_negative</b>
+&nbsp;}
+&nbsp;
+&nbsp;/** First launch gets a welcoming title; every other entry keeps the plain screen title. */
+&nbsp;private fun accountCreationTitle(firstRun: Boolean): StringResource =
+<b class="fc">&nbsp;    if (firstRun) Res.string.account_creation_first_run_title else Res.string.account_creation_title</b>
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun AccountCreationScreenPreview() {
+&nbsp;    AppTheme {
+&nbsp;        AccountCreationContent(
+&nbsp;            state = AccountCreationState.Content(
+&nbsp;                name = &quot;Emergency fund&quot;,
+&nbsp;                balance = &quot;2,480.00&quot;,
+&nbsp;                type = AccountType.BANK,
+&nbsp;                currency = CurrencyCode(&quot;EUR&quot;),
+&nbsp;                currencies = listOf(
+&nbsp;                    Currency(CurrencyCode(&quot;EUR&quot;), symbol = &quot;€&quot;, displayName = &quot;Euro&quot;),
+&nbsp;                    Currency(CurrencyCode(&quot;USD&quot;), symbol = &quot;$&quot;, displayName = &quot;US Dollar&quot;),
+&nbsp;                    Currency(CurrencyCode(&quot;GBP&quot;), symbol = &quot;£&quot;, displayName = &quot;British Pound&quot;),
+&nbsp;                    Currency(CurrencyCode(&quot;PLN&quot;), symbol = &quot;zł&quot;, displayName = &quot;Polish Zloty&quot;),
+&nbsp;                ),
+&nbsp;                extraFields = listOf(
+&nbsp;                    AccountExtraField(
+&nbsp;                        key = AccountExtraDetailKey.IBAN.name,
+&nbsp;                        value = &quot;PL61 1090 1014 0000 0712 1981 2874&quot;,
+&nbsp;                    ),
+&nbsp;                    AccountExtraField(
+&nbsp;                        key = AccountExtraDetailKey.DESCRIPTION.name,
+&nbsp;                        value = &quot;Joint emergency reserve — 6 months of expenses.&quot;,
+&nbsp;                    ),
+&nbsp;                    AccountExtraField(key = &quot;Broker code&quot;, value = &quot;MS-4417&quot;),
+&nbsp;                ),
+&nbsp;                editingAccountId = null,
+&nbsp;            ),
+&nbsp;            firstRun = false,
+&nbsp;            onEvent = {},
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

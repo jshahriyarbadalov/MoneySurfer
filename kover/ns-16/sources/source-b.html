@@ -1,0 +1,310 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > UserConfigSyncPlugin</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.sync.plugin</a>
+</div>
+
+<h1>Coverage Summary for Class: UserConfigSyncPlugin (com.georgeci.moneysurfer.data.sync.plugin)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">UserConfigSyncPlugin</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (46/46)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (324/324)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">UserConfigSyncPlugin$applyDoc$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">UserConfigSyncPlugin$Companion</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">UserConfigSyncPlugin$push$1</td>
+    <td class="coverageStat"/>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (46/46)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (324/324)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.sync.plugin
+&nbsp;
+&nbsp;import co.touchlab.kermit.Logger
+&nbsp;import com.georgeci.moneysurfer.data.db.dao.ConfigEntryDao
+&nbsp;import com.georgeci.moneysurfer.data.db.entity.ConfigEntryEntity
+&nbsp;import com.georgeci.moneysurfer.data.remote.UserConfigDoc
+&nbsp;import com.georgeci.moneysurfer.data.sync.UserConfigRemoteSource
+&nbsp;import com.georgeci.moneysurfer.domain.AppInfo
+&nbsp;import com.georgeci.moneysurfer.domain.auth.SessionPointers
+&nbsp;import com.georgeci.moneysurfer.domain.sync.SyncEntityTypes
+&nbsp;import com.georgeci.moneysurfer.sync.api.SyncCollection
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.EntityApplyResult
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.PullScope
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.RemoteDocument
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.SyncEntityPlugin
+&nbsp;import com.georgeci.moneysurfer.sync.repository.ConflictMetadata
+&nbsp;import com.georgeci.moneysurfer.sync.repository.ConflictResolution
+&nbsp;import com.georgeci.moneysurfer.sync.repository.ConflictResolver
+&nbsp;import com.georgeci.moneysurfer.sync.repository.MutationOperation
+&nbsp;import com.georgeci.moneysurfer.sync.repository.PendingMutation
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;import org.koin.core.annotation.Single
+&nbsp;import kotlin.time.Instant
+&nbsp;
+&nbsp;/**
+&nbsp; * Replicates the settings marked `sync = true` between a user&#39;s devices.
+&nbsp; *
+&nbsp; * **One key is one entity.** Outbox rows carry no payload — `push` re-reads current local state —
+&nbsp; * so there is no field-merge concept to support and the mapping falls out naturally:
+&nbsp; *
+&nbsp; * | | |
+&nbsp; * | --- | --- |
+&nbsp; * | `entityType` | [SyncEntityTypes.USER_CONFIG] |
+&nbsp; * | `entityId` | the key name, e.g. `ui.theme_mode` |
+&nbsp; * | `scopeKey` | `null` — settings belong to the user, not to a workspace |
+&nbsp; * | Firestore path | `users/{uid}/config/{keyName}` |
+&nbsp; *
+&nbsp; * Per-key LWW then needs no new primitives: two devices changing *different* settings touch
+&nbsp; * different documents and both survive, and the same setting resolves by `updatedAt` through the
+&nbsp; * shared [ConflictResolver].
+&nbsp; *
+&nbsp; * It lives here with the other entity plugins rather than in `app-config/remote` because it is a
+&nbsp; * sync plugin first: it needs `PluginHelpers`, the resolver and the outbox, and it has nothing to
+&nbsp; * do with the RemoteGlobal layer.
+&nbsp; */
+<b class="fc">&nbsp;@Single(binds = [SyncEntityPlugin::class])</b>
+&nbsp;class UserConfigSyncPlugin(
+<b class="fc">&nbsp;    private val remote: UserConfigRemoteSource,</b>
+<b class="fc">&nbsp;    private val appInfo: AppInfo,</b>
+<b class="fc">&nbsp;    private val conflictResolver: ConflictResolver,</b>
+<b class="fc">&nbsp;    private val configEntryDao: ConfigEntryDao,</b>
+<b class="fc">&nbsp;    private val session: SessionPointers,</b>
+&nbsp;) : SyncEntityPlugin {
+&nbsp;
+<b class="fc">&nbsp;    private val log = Logger.withTag(TAG)</b>
+&nbsp;
+<b class="fc">&nbsp;    override val entityType: String = SyncEntityTypes.USER_CONFIG</b>
+<b class="fc">&nbsp;    override val firestoreCollectionName: String = SyncCollection.USER_CONFIG</b>
+<b class="fc">&nbsp;    override val pullScope: PullScope = PullScope.User</b>
+<b class="fc">&nbsp;    override val pullPriority: Int = SyncPullPriorities.DEFAULT</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Pushes whatever the row holds *now*, then records it as pushed — but only if the row still
+&nbsp;     * carries the `updatedAt` that was sent, so a write that landed between the read and the write
+&nbsp;     * stays pending instead of being marked as delivered.
+&nbsp;     *
+&nbsp;     * A missing row is a no-op rather than an error: the account wipe deletes `config_entry` while
+&nbsp;     * outbox rows for it may still be queued, and a wiped setting must not be resurrected on the
+&nbsp;     * server from a stale queue entry.
+&nbsp;     *
+&nbsp;     * A missing uid, in contrast, **throws**. `UploadPendingChangesUseCaseImpl` treats any push
+&nbsp;     * that returns normally as delivered and deletes the row, so returning quietly here would drop
+&nbsp;     * the queue entry for a setting that never reached the server — recovered only at the next
+&nbsp;     * session start, and silently unsynced until then. Throwing routes it to `markFailed`, which is
+&nbsp;     * what puts it back to `PENDING` for the next drain.
+&nbsp;     */
+&nbsp;    override suspend fun push(mutation: PendingMutation) {
+<b class="fc">&nbsp;        if (mutation.operation == MutationOperation.DELETE) {</b>
+&nbsp;            // Nothing enqueues this: a setting is overwritten, never deleted. The account-deletion
+&nbsp;            // purge clears the collection directly, outside the outbox.
+<b class="fc">&nbsp;            log.w { &quot;[push] ignoring DELETE for ${mutation.entityId} — settings are not deletable&quot; }</b>
+&nbsp;            return
+&nbsp;        }
+<b class="fc">&nbsp;        val uid = session.currentFirebaseUid.first()</b>
+<b class="fc">&nbsp;        check(!uid.isNullOrEmpty()) {</b>
+<b class="fc">&nbsp;            &quot;no Firebase session — ${mutation.entityId} stays queued for the next drain&quot;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        val row = configEntryDao.getByKey(mutation.entityId) ?: return</b>
+&nbsp;
+<b class="fc">&nbsp;        remote.write(</b>
+<b class="fc">&nbsp;            uid = uid,</b>
+<b class="fc">&nbsp;            key = row.key,</b>
+<b class="fc">&nbsp;            doc = UserConfigDoc(</b>
+<b class="fc">&nbsp;                value = row.value,</b>
+<b class="fc">&nbsp;                updatedAt = row.updatedAt,</b>
+<b class="fc">&nbsp;                clientVersionCode = appInfo.versionCode,</b>
+&nbsp;            ),
+&nbsp;        )
+<b class="fc">&nbsp;        configEntryDao.markPushed(key = row.key, pushedUpdatedAt = row.updatedAt)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * [scopeKey] is the uid here, not a workspace id — this plugin is [PullScope.User].
+&nbsp;     *
+&nbsp;     * &quot;Remote is not newer&quot; is the *normal* outcome, not a conflict: the user-scoped phase has no
+&nbsp;     * cursor, so every pull re-reads every document, and reporting each unchanged one as a conflict
+&nbsp;     * would make the sync summary meaningless. Only a value this device actually adopts counts.
+&nbsp;     *
+&nbsp;     * A key this build does not know is stored anyway. It costs one row, it is what a mixed-version
+&nbsp;     * pair of devices needs in order not to lose each other&#39;s settings, and resolution never looks
+&nbsp;     * up a name that has no key object.
+&nbsp;     */
+&nbsp;    override suspend fun applyDoc(doc: RemoteDocument, scopeKey: String): EntityApplyResult {
+<b class="fc">&nbsp;        val dto = doc.decodeOrNull(UserConfigDoc.serializer()) ?: return SKIPPED_APPLY_RESULT</b>
+<b class="fc">&nbsp;        val local = configEntryDao.getByKey(doc.id)</b>
+<b class="fc">&nbsp;        val remoteRow = ConfigEntryEntity(</b>
+<b class="fc">&nbsp;            key = doc.id,</b>
+<b class="fc">&nbsp;            value = dto.value,</b>
+<b class="fc">&nbsp;            updatedAt = dto.updatedAt,</b>
+&nbsp;            // The server is where this value came from, so it is by definition already pushed —
+&nbsp;            // otherwise the sign-in reconciliation would push it straight back.
+<b class="fc">&nbsp;            lastPushedAt = dto.updatedAt,</b>
+&nbsp;        )
+<b class="fc">&nbsp;        val resolution = conflictResolver.resolve(</b>
+<b class="fc">&nbsp;            local = local,</b>
+<b class="fc">&nbsp;            remote = remoteRow,</b>
+<b class="fc">&nbsp;            metadata = ConflictMetadata(</b>
+<b class="fc">&nbsp;                entityType = SyncEntityTypes.USER_CONFIG,</b>
+<b class="fc">&nbsp;                entityId = doc.id,</b>
+<b class="fc">&nbsp;                localUpdatedAt = local?.updatedAt?.let(Instant::fromEpochMilliseconds),</b>
+<b class="fc">&nbsp;                remoteUpdatedAt = Instant.fromEpochMilliseconds(dto.updatedAt),</b>
+&nbsp;            ),
+&nbsp;        )
+<b class="fc">&nbsp;        if (resolution !is ConflictResolution.TakeRemote) return SKIPPED_APPLY_RESULT</b>
+&nbsp;
+<b class="fc">&nbsp;        configEntryDao.applyRemote(</b>
+<b class="fc">&nbsp;            key = remoteRow.key,</b>
+<b class="fc">&nbsp;            value = remoteRow.value,</b>
+<b class="fc">&nbsp;            updatedAt = remoteRow.updatedAt,</b>
+&nbsp;        )
+<b class="fc">&nbsp;        return EntityApplyResult(applied = true, wasConflict = false)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private companion object {
+&nbsp;        const val TAG = &quot;UserConfigSync&quot;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

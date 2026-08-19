@@ -1,0 +1,366 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > SurferBar</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.uikit.components.chart</a>
+</div>
+
+<h1>Coverage Summary for Class: SurferBar (com.georgeci.moneysurfer.uikit.components.chart)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">SurferBar</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.uikit.components.chart
+&nbsp;
+&nbsp;import androidx.compose.foundation.background
+&nbsp;import androidx.compose.foundation.border
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.Row
+&nbsp;import androidx.compose.foundation.layout.Spacer
+&nbsp;import androidx.compose.foundation.layout.fillMaxHeight
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.height
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.draw.clip
+&nbsp;import androidx.compose.ui.graphics.Color
+&nbsp;import androidx.compose.ui.semantics.clearAndSetSemantics
+&nbsp;import androidx.compose.ui.semantics.contentDescription
+&nbsp;import androidx.compose.ui.text.font.FontWeight
+&nbsp;import androidx.compose.ui.text.style.TextAlign
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.georgeci.moneysurfer.uikit.preview.SurferComponentPreview
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;
+&nbsp;/** One bar inside a [SurferBarColumn]: a magnitude and the tint it is drawn in. */
+<b class="fc">&nbsp;data class SurferBar(</b>
+<b class="fc">&nbsp;    val value: Long,</b>
+<b class="fc">&nbsp;    val tint: Color,</b>
+&nbsp;)
+&nbsp;
+&nbsp;/**
+&nbsp; * One column of [SurferBarColumns]: its axis tick, the bars drawn side by side inside it, and
+&nbsp; * whether it is the column the others exist to give context to.
+&nbsp; *
+&nbsp; * [contentDescription] is what a screen reader says for the whole column — the bars themselves are
+&nbsp; * shapes with no text of their own, so the caller has to spell the column out once, in its own copy
+&nbsp; * and its own currency.
+&nbsp; *
+&nbsp; * [valueLabel] prints above the column. Leave it null on every column a phone-width chart would
+&nbsp; * stack numerals in; the bar heights already carry the comparison.
+&nbsp; */
+&nbsp;data class SurferBarColumn(
+&nbsp;    val label: String,
+&nbsp;    val bars: List&lt;SurferBar&gt;,
+&nbsp;    val contentDescription: String,
+&nbsp;    val valueLabel: String? = null,
+&nbsp;    val emphasised: Boolean = false,
+&nbsp;)
+&nbsp;
+&nbsp;/**
+&nbsp; * Bar columns scaled against the tallest bar in the set — the treatment `SurferCategoryTrendCard`
+&nbsp; * was built with, generalised to any number of bars per column so an income-vs-expense chart can
+&nbsp; * reuse it instead of reaching for a charting library. KoalaPlot stays confined to
+&nbsp; * `SurferBalanceChartCard`, the one line/area component that needs it.
+&nbsp; *
+&nbsp; * Scaling against the set&#39;s own maximum rather than an absolute ceiling is what lets a quiet
+&nbsp; * category (or a quiet half-year) still read as a shape instead of a flat line. A set that is
+&nbsp; * entirely zero draws every bar at the floor height instead of dividing by zero, which is the honest
+&nbsp; * picture for a period nothing was booked in.
+&nbsp; *
+&nbsp; * A column&#39;s bars are drawn solid when it is [SurferBarColumn.emphasised] and tinted back behind an
+&nbsp; * outline when it is not, so emphasis survives at any number of bars per column.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;fun SurferBarColumns(
+&nbsp;    columns: List&lt;SurferBarColumn&gt;,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    val max = columns.maxOfOrNull { column -&gt; column.bars.maxOfOrNull { it.value } ?: 0L } ?: 0L
+&nbsp;    Row(
+&nbsp;        modifier = modifier.fillMaxWidth().height(ChartHeight),
+&nbsp;        horizontalArrangement = Arrangement.spacedBy(ColumnSpacing),
+&nbsp;        verticalAlignment = Alignment.Bottom,
+&nbsp;    ) {
+&nbsp;        columns.forEach { column -&gt;
+&nbsp;            BarColumn(
+&nbsp;                column = column,
+&nbsp;                max = max,
+&nbsp;                modifier = Modifier.weight(1f).fillMaxHeight(),
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun BarColumn(
+&nbsp;    column: SurferBarColumn,
+&nbsp;    max: Long,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    val labelColor = if (column.emphasised) {
+&nbsp;        AppTheme.materialColors.onSurface
+&nbsp;    } else {
+&nbsp;        AppTheme.materialColors.onSurfaceVariant
+&nbsp;    }
+&nbsp;    Column(
+&nbsp;        modifier = modifier.clearAndSetSemantics {
+&nbsp;            contentDescription = column.contentDescription
+&nbsp;        },
+&nbsp;        horizontalAlignment = Alignment.CenterHorizontally,
+&nbsp;        verticalArrangement = Arrangement.Bottom,
+&nbsp;    ) {
+&nbsp;        if (column.valueLabel != null) {
+&nbsp;            Text(
+&nbsp;                text = column.valueLabel,
+&nbsp;                style = AppTheme.typography.labelSmall,
+&nbsp;                color = AppTheme.materialColors.onSurface,
+&nbsp;                fontWeight = FontWeight.SemiBold,
+&nbsp;                maxLines = 1,
+&nbsp;            )
+&nbsp;            Spacer(Modifier.height(ValueSpacing))
+&nbsp;        }
+&nbsp;        Row(
+&nbsp;            modifier = Modifier.fillMaxWidth(),
+&nbsp;            horizontalArrangement = Arrangement.spacedBy(BarSpacing),
+&nbsp;            verticalAlignment = Alignment.Bottom,
+&nbsp;        ) {
+&nbsp;            column.bars.forEach { bar -&gt;
+&nbsp;                Bar(
+&nbsp;                    bar = bar,
+&nbsp;                    fraction = if (max &gt; 0L) bar.value.toFloat() / max else 0f,
+&nbsp;                    emphasised = column.emphasised,
+&nbsp;                    modifier = Modifier.weight(1f),
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;        Spacer(Modifier.height(LabelSpacing))
+&nbsp;        Text(
+&nbsp;            text = column.label,
+&nbsp;            style = AppTheme.typography.labelSmall,
+&nbsp;            color = labelColor,
+&nbsp;            fontWeight = if (column.emphasised) FontWeight.SemiBold else FontWeight.Normal,
+&nbsp;            textAlign = TextAlign.Center,
+&nbsp;            maxLines = 1,
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;private fun Bar(
+&nbsp;    bar: SurferBar,
+&nbsp;    fraction: Float,
+&nbsp;    emphasised: Boolean,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    Box(
+&nbsp;        modifier = modifier
+&nbsp;            .height(barHeight(fraction))
+&nbsp;            .clip(AppTheme.shapes.extraSmall)
+&nbsp;            .background(if (emphasised) bar.tint else bar.tint.copy(alpha = InactiveBarAlpha))
+&nbsp;            .then(
+&nbsp;                if (emphasised) {
+&nbsp;                    Modifier
+&nbsp;                } else {
+&nbsp;                    Modifier.border(
+&nbsp;                        width = 1.dp,
+&nbsp;                        color = bar.tint.copy(alpha = InactiveBorderAlpha),
+&nbsp;                        shape = AppTheme.shapes.extraSmall,
+&nbsp;                    )
+&nbsp;                },
+&nbsp;            ),
+&nbsp;    )
+&nbsp;}
+&nbsp;
+&nbsp;/**
+&nbsp; * Header every chart card shares: the title, and an optional caption pinned to its baseline —
+&nbsp; * an average, a total, whatever one number frames the shape below it.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;internal fun SurferChartCardHeader(
+&nbsp;    title: String,
+&nbsp;    trailingLabel: String?,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;) {
+&nbsp;    Row(modifier = modifier, verticalAlignment = Alignment.Bottom) {
+&nbsp;        Text(
+&nbsp;            text = title,
+&nbsp;            style = AppTheme.typography.titleSmall,
+&nbsp;            color = AppTheme.materialColors.onSurface,
+&nbsp;            modifier = Modifier.weight(1f),
+&nbsp;        )
+&nbsp;        if (trailingLabel != null) {
+&nbsp;            Text(
+&nbsp;                text = trailingLabel,
+&nbsp;                style = AppTheme.typography.labelMedium,
+&nbsp;                color = AppTheme.materialColors.onSurfaceVariant,
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;/** Keeps an empty column visible as a stub rather than collapsing it to nothing. */
+&nbsp;private fun barHeight(fraction: Float) =
+&nbsp;    MinBarHeight + (MaxBarHeight - MinBarHeight) * fraction.coerceIn(0f, 1f)
+&nbsp;
+&nbsp;/** Gap between the header and the columns — shared so two chart cards cannot drift apart. */
+&nbsp;internal val ChartHeaderSpacing = 14.dp
+&nbsp;
+&nbsp;private val ChartHeight = 132.dp
+&nbsp;private val MinBarHeight = 3.dp
+&nbsp;private val MaxBarHeight = 92.dp
+&nbsp;private val ColumnSpacing = 8.dp
+&nbsp;private val BarSpacing = 3.dp
+&nbsp;private val LabelSpacing = 6.dp
+&nbsp;private val ValueSpacing = 4.dp
+&nbsp;private const val InactiveBarAlpha = 0.28f
+&nbsp;private const val InactiveBorderAlpha = 0.45f
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun SurferBarColumnsPreview() {
+&nbsp;    SurferComponentPreview {
+&nbsp;        Column(
+&nbsp;            modifier = Modifier.fillMaxWidth(),
+&nbsp;            verticalArrangement = Arrangement.spacedBy(24.dp),
+&nbsp;        ) {
+&nbsp;            SurferBarColumns(
+&nbsp;                columns = listOf(20_500L, 19_200L, 24_000L, 16_855L).mapIndexed { index, value -&gt;
+&nbsp;                    SurferBarColumn(
+&nbsp;                        label = &quot;M$index&quot;,
+&nbsp;                        bars = listOf(SurferBar(value, AppTheme.semanticColors.expense)),
+&nbsp;                        contentDescription = &quot;M$index: $value&quot;,
+&nbsp;                        emphasised = index == 3,
+&nbsp;                    )
+&nbsp;                },
+&nbsp;            )
+&nbsp;            SurferBarColumns(
+&nbsp;                columns = List(4) { index -&gt;
+&nbsp;                    SurferBarColumn(
+&nbsp;                        label = &quot;M$index&quot;,
+&nbsp;                        bars = listOf(
+&nbsp;                            SurferBar(30_000L, AppTheme.semanticColors.income),
+&nbsp;                            SurferBar(12_000L * (index + 1), AppTheme.semanticColors.expense),
+&nbsp;                        ),
+&nbsp;                        contentDescription = &quot;M$index&quot;,
+&nbsp;                        emphasised = index == 3,
+&nbsp;                    )
+&nbsp;                },
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > SurferFormSectionKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.uikit.components.base</a>
+</div>
+
+<h1>Coverage Summary for Class: SurferFormSectionKt (com.georgeci.moneysurfer.uikit.components.base)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">SurferFormSectionKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (2/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (3/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98.1%
+  </span>
+  <span class="absValue">
+    (151/154)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.uikit.components.base
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.ColumnScope
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.georgeci.moneysurfer.uikit.preview.SurferComponentPreview
+&nbsp;import com.georgeci.moneysurfer.uikit.theme.AppTheme
+&nbsp;
+&nbsp;/**
+&nbsp; * A [SurferSectionLabel] and the control it names, as one block.
+&nbsp; *
+&nbsp; * The gap between the two is the reason this exists. Creation screens emit the label and the
+&nbsp; * control as siblings of the form&#39;s own `Column`, so its `spacedBy` — 24dp on most screens — lands
+&nbsp; * *between the caption and its own field* on top of whatever padding the call site spelled. The
+&nbsp; * caption drifted that far from its control on some blocks and not others. Here the label always
+&nbsp; * sits [LabelGap] above its content, and the form&#39;s spacing only ever separates one block from the
+&nbsp; * next.
+&nbsp; */
+&nbsp;@Composable
+&nbsp;fun SurferFormSection(
+&nbsp;    label: String,
+<b class="fc">&nbsp;    modifier: Modifier = Modifier,</b>
+&nbsp;    content: @Composable ColumnScope.() -&gt; Unit,
+<b class="pc">&nbsp;) {</b>
+<b class="fc">&nbsp;    Column(</b>
+<b class="fc">&nbsp;        modifier = modifier.fillMaxWidth(),</b>
+<b class="fc">&nbsp;        verticalArrangement = Arrangement.spacedBy(LabelGap),</b>
+&nbsp;    ) {
+<b class="fc">&nbsp;        SurferSectionLabel(text = label)</b>
+<b class="fc">&nbsp;        content()</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;}</b>
+&nbsp;
+<b class="fc">&nbsp;private val LabelGap = 8.dp</b>
+&nbsp;
+&nbsp;@Preview
+&nbsp;@Composable
+&nbsp;private fun SurferFormSectionPreview() {
+&nbsp;    SurferComponentPreview {
+&nbsp;        Column(
+&nbsp;            modifier = Modifier.fillMaxWidth().padding(16.dp),
+&nbsp;            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.large),
+&nbsp;        ) {
+&nbsp;            SurferFormSection(label = &quot;Type&quot;) {
+&nbsp;                SurferSegmentedControl(
+&nbsp;                    options = listOf(&quot;Cash&quot;, &quot;Bank&quot;),
+&nbsp;                    selected = &quot;Bank&quot;,
+&nbsp;                    label = { it },
+&nbsp;                    onSelect = {},
+&nbsp;                )
+&nbsp;            }
+&nbsp;            SurferFormSection(label = &quot;Currency&quot;) {
+&nbsp;                SurferSegmentedControl(
+&nbsp;                    options = listOf(&quot;EUR&quot;, &quot;PLN&quot;),
+&nbsp;                    selected = &quot;EUR&quot;,
+&nbsp;                    label = { it },
+&nbsp;                    onSelect = {},
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>

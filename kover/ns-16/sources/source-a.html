@@ -1,0 +1,279 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>MoneySurfer Coverage Report > TransactionSyncPlugin</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: MoneySurfer<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.georgeci.moneysurfer.data.sync.plugin</a>
+</div>
+
+<h1>Coverage Summary for Class: TransactionSyncPlugin (com.georgeci.moneysurfer.data.sync.plugin)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">TransactionSyncPlugin</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    83.3%
+  </span>
+  <span class="absValue">
+    (5/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (28/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    99.3%
+  </span>
+  <span class="absValue">
+    (275/277)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TransactionSyncPlugin$applyDoc$1</td>
+    <td class="coverageStat"/>
+  </tr>
+  <tr>
+    <td class="name">TransactionSyncPlugin$push$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (3/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (49/49)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (8/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (31/31)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    99.4%
+  </span>
+  <span class="absValue">
+    (324/326)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.georgeci.moneysurfer.data.sync.plugin
+&nbsp;import com.georgeci.moneysurfer.data.db.dao.TransactionDao
+&nbsp;import com.georgeci.moneysurfer.data.remote.TransactionDoc
+&nbsp;import com.georgeci.moneysurfer.data.sync.WorkspaceDocumentWriter
+&nbsp;import com.georgeci.moneysurfer.data.sync.toDoc
+&nbsp;import com.georgeci.moneysurfer.data.sync.toEntity
+&nbsp;import com.georgeci.moneysurfer.domain.AppInfo
+&nbsp;import com.georgeci.moneysurfer.domain.sync.SyncEntityTypes
+&nbsp;import com.georgeci.moneysurfer.sync.api.SyncCollection
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.EntityApplyResult
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.RemoteDocument
+&nbsp;import com.georgeci.moneysurfer.sync.plugin.SyncEntityPlugin
+&nbsp;import com.georgeci.moneysurfer.sync.repository.ConflictMetadata
+&nbsp;import com.georgeci.moneysurfer.sync.repository.ConflictResolver
+&nbsp;import com.georgeci.moneysurfer.sync.repository.PendingMutation
+&nbsp;import org.koin.core.annotation.Single
+&nbsp;import kotlin.time.Instant
+&nbsp;
+<b class="fc">&nbsp;@Single(binds = [SyncEntityPlugin::class])</b>
+&nbsp;class TransactionSyncPlugin(
+<b class="fc">&nbsp;    private val writer: WorkspaceDocumentWriter,</b>
+<b class="fc">&nbsp;    private val appInfo: AppInfo,</b>
+<b class="fc">&nbsp;    private val conflictResolver: ConflictResolver,</b>
+<b class="fc">&nbsp;    private val transactionDao: TransactionDao,</b>
+&nbsp;) : SyncEntityPlugin {
+&nbsp;
+<b class="fc">&nbsp;    override val entityType: String = SyncEntityTypes.TRANSACTION</b>
+<b class="fc">&nbsp;    override val firestoreCollectionName: String = SyncCollection.TRANSACTIONS</b>
+<b class="fc">&nbsp;    override val pullPriority: Int = SyncPullPriorities.TRANSACTIONS</b>
+&nbsp;
+<b class="fc">&nbsp;    override suspend fun push(mutation: PendingMutation) = writer.pushToCollection(</b>
+<b class="fc">&nbsp;        mutation = mutation,</b>
+<b class="fc">&nbsp;        collectionName = SyncCollection.TRANSACTIONS,</b>
+<b class="fc">&nbsp;        clientVersionCode = appInfo.versionCode,</b>
+<b class="fc">&nbsp;        strategy = TransactionDoc.serializer(),</b>
+&nbsp;    ) {
+<b class="fc">&nbsp;        transactionDao.getById(mutation.entityId)</b>
+<b class="fc">&nbsp;            ?.toDoc()</b>
+<b class="pc">&nbsp;            ?.copy(clientVersionCode = appInfo.versionCode)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * A pulled tombstone marks the local row deleted instead of dropping it (issue #346), so a
+&nbsp;     * remote delete and a local one land in exactly the same state — which is what keeps an edit
+&nbsp;     * that was already in flight here from colliding with the surviving primary key.
+&nbsp;     *
+&nbsp;     * It does not follow that a peer&#39;s delete stays recoverable for the full retention window: the
+&nbsp;     * `deletedAt` written here is the deleting device&#39;s, so a delete that was made long before it
+&nbsp;     * reached us is purged sooner. `PurgeDeletedTransactionsUseCase` documents why that is fine.
+&nbsp;     *
+&nbsp;     * It is a targeted UPDATE rather than an upsert of the decoded doc: a tombstone patch carries
+&nbsp;     * only `deletedAt`, `updatedAt` and `clientVersionCode`, so upserting what it decodes to would
+&nbsp;     * write a row of defaults over real data — and would conjure one out of nothing, failing the
+&nbsp;     * account foreign key, on a device that never held the row. A device that never had it has
+&nbsp;     * nothing to forget, and `softDelete` no-ops there.
+&nbsp;     *
+&nbsp;     * The tombstone wins unconditionally, without consulting the resolver — as the hard delete it
+&nbsp;     * replaces did. The other direction still goes through last-writer-wins: a remote doc with no
+&nbsp;     * `deletedAt` and a newer `updatedAt` than the local delete clears the tombstone through the
+&nbsp;     * upsert below, which is a peer&#39;s edit legitimately outranking this device&#39;s delete.
+&nbsp;     *
+&nbsp;     * `softDelete` also copies the remote `deletedAt` onto `updatedAt` — the same value the
+&nbsp;     * tombstone patch wrote remotely — so re-pulling the doc is a tie, resolves to `TakeLocal` and
+&nbsp;     * changes nothing.
+&nbsp;     */
+&nbsp;    override suspend fun applyDoc(doc: RemoteDocument, scopeKey: String): EntityApplyResult {
+<b class="pc">&nbsp;        val dto = doc.decodeOrNull(TransactionDoc.serializer()) ?: return SKIPPED_APPLY_RESULT</b>
+<b class="fc">&nbsp;        val remoteDeletedAt = dto.deletedAt</b>
+<b class="fc">&nbsp;        if (remoteDeletedAt != null) {</b>
+<b class="fc">&nbsp;            transactionDao.softDelete(doc.id, remoteDeletedAt)</b>
+<b class="fc">&nbsp;            return EntityApplyResult(applied = true, wasConflict = false)</b>
+&nbsp;        }
+&nbsp;        // Includes tombstoned rows on purpose: a locally-deleted row that is invisible here reads
+&nbsp;        // as &quot;no local copy&quot;, and the resolver would take an older remote doc as a fresh insert —
+&nbsp;        // resurrecting exactly what the user just deleted.
+<b class="fc">&nbsp;        val local = transactionDao.getByIdIncludingDeleted(doc.id)</b>
+<b class="fc">&nbsp;        val resolution = conflictResolver.resolve(</b>
+<b class="fc">&nbsp;            local = local,</b>
+<b class="fc">&nbsp;            remote = dto.toEntity(id = doc.id, workspaceId = scopeKey),</b>
+<b class="fc">&nbsp;            metadata = ConflictMetadata(</b>
+<b class="fc">&nbsp;                entityType = SyncEntityTypes.TRANSACTION,</b>
+<b class="fc">&nbsp;                entityId = doc.id,</b>
+<b class="fc">&nbsp;                localUpdatedAt = local?.updatedAt?.let(Instant::fromEpochMilliseconds),</b>
+<b class="fc">&nbsp;                remoteUpdatedAt = Instant.fromEpochMilliseconds(dto.updatedAt),</b>
+&nbsp;            ),
+&nbsp;        )
+<b class="fc">&nbsp;        return applyResolution(resolution) { transactionDao.upsertAll(listOf(it)) }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-08-19 11:48</div>
+</div>
+</body>
+</html>
